@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>veloport: a bicycle shop on Django — Denis Drobyshev</title>
+<meta name="description" content="A Django bicycle shop: fitting by height, filters without page reloads, stock by store and payments via YooKassa." />
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/styles-mt.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="site-nav container">
+    <a href="../index.html">About</a>
+    <a href="../notes.html">Notes</a>
+    <a href="../photos.html">Photos</a>
+    <a href="../publications.html">Publications</a>
+    <a href="https://github.com/DenisDrobyshev">GitHub</a>
+    <a href="veloport-ru.html">RU</a>
+  </nav>
+</header>
+
+<main class="site-main container">
+
+  <a class="back-link" href="../index.html#cases">&larr; All case studies</a>
+
+  <div class="post-header">
+    <h1>veloport: a bicycle shop on Django</h1>
+    <div class="post-meta">Open-source project &middot; 2 min</div>
+  </div>
+
+  <article class="post-content">
+    <p class="case-lead">A bicycle shop with fitting by height, filters without page reloads, stock by store and payments via YooKassa. One command brings up the site, the database, migrations and demo data in Docker.</p>
+
+    <div class="case-stats">
+      <div class="case-stat"><b>68</b><span>pytest tests, CI on every commit</span></div>
+      <div class="case-stat"><b>3</b><span>questions in the fit finder: height, riding style and budget</span></div>
+      <div class="case-stat"><b>1 command</b><span>brings up the site, database, migrations and demo data in Docker</span></div>
+    </div>
+
+<h2>For buyers</h2>
+<p>The catalog filters with HTMX: wheels, frame, brakes, suspension and size. The list updates without a page reload. The product page has specs, stock by store, reviews with pros and cons, and questions about the product.</p>
+<p>The fit finder asks three questions: height, riding style and budget. It returns matching models and a recommended frame size. The comparison view highlights the rows where models differ, so the difference is visible at once.</p>
+<p>Services surround the purchase: free online reservation in a store, booking at the bike workshop with service prices, and a trade-in request for an old bike. Checkout covers delivery, promo codes, bonuses and payment via YooKassa.</p>
+<h2>For the shop</h2>
+<p>The dashboard shows revenue, orders for the week, statuses, top sellers and products running low in stock. The admin is built on Jazzmin: photo previews, coloured statuses, filters by brand and category.</p>
+<ul>
+<li>REST API on DRF: catalog and orders for a mobile app or integrations.</li>
+<li>Emails about orders, restocks and workshop bookings.</li>
+<li>SEO: sitemap.xml, robots.txt, OpenGraph.</li>
+</ul>
+<h2>How it is built</h2>
+<p>Django, HTMX and Tailwind on PostgreSQL. In Docker the app runs under gunicorn, and one command brings up the site, database, migrations and demo data. All 68 pytest tests run in GitHub Actions on every commit.</p>
+<p>Stack: Python, Django, HTMX, Tailwind, DRF, PostgreSQL, Docker.</p>
+
+    <h2>Slides</h2>
+    <p>The slides are in Russian.</p>
+    <div class="case-gallery">
+      <figure><img src="../assets/cases/veloport/01.jpg" width="1600" height="1067" alt="veloport, slide 1 of 5: Case cover: home page" loading="lazy" data-lightbox /><figcaption>1 / 5. Case cover: home page</figcaption></figure>
+      <figure><img src="../assets/cases/veloport/02.jpg" width="1600" height="1067" alt="veloport, slide 2 of 5: Catalog with filters and a product page" loading="lazy" data-lightbox /><figcaption>2 / 5. Catalog with filters and a product page</figcaption></figure>
+      <figure><img src="../assets/cases/veloport/03.jpg" width="1600" height="1067" alt="veloport, slide 3 of 5: Fit finder and model comparison" loading="lazy" data-lightbox /><figcaption>3 / 5. Fit finder and model comparison</figcaption></figure>
+      <figure><img src="../assets/cases/veloport/04.jpg" width="1600" height="1067" alt="veloport, slide 4 of 5: Services around the purchase: stock, workshop, trade-in, checkout" loading="lazy" data-lightbox /><figcaption>4 / 5. Services around the purchase: stock, workshop, trade-in, checkout</figcaption></figure>
+      <figure><img src="../assets/cases/veloport/05.jpg" width="1600" height="1067" alt="veloport, slide 5 of 5: Running the shop: dashboard and admin" loading="lazy" data-lightbox /><figcaption>5 / 5. Running the shop: dashboard and admin</figcaption></figure>
+    </div>
+
+    <h2>Code</h2>
+    <p class="case-links"><a href="https://github.com/DenisDrobyshev/veloport">GitHub</a></p>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>&copy; 2026 Denis Drobyshev</span>
+    <span class="footer-links">
+      <a href="mailto:drobishev.denis@icloud.com">Email</a>
+      <a href="https://github.com/DenisDrobyshev">GitHub</a>
+      <a href="https://t.me/multiheadselfattention">Telegram</a>
+    </span>
+  </div>
+</footer>
+
+<script src="../assets/matrix.js" defer></script>
+<script src="../assets/cases.js" defer></script>
+</body>
+</html>

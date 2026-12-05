@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>mlango: a framework for ML models and agents — Denis Drobyshev</title>
+<meta name="description" content="An ML framework built on the Django approach. It shows what a new model version broke before it ships." />
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/styles-mt.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="site-nav container">
+    <a href="../index.html">About</a>
+    <a href="../notes.html">Notes</a>
+    <a href="../photos.html">Photos</a>
+    <a href="../publications.html">Publications</a>
+    <a href="https://github.com/DenisDrobyshev">GitHub</a>
+    <a href="mlango-ru.html">RU</a>
+  </nav>
+</header>
+
+<main class="site-main container">
+
+  <a class="back-link" href="../index.html#cases">&larr; All case studies</a>
+
+  <div class="post-header">
+    <h1>mlango: a framework for ML models and agents</h1>
+    <div class="post-meta">Open-source project &middot; 3 min</div>
+  </div>
+
+  <article class="post-content">
+    <p class="case-lead">mlango brings the Django approach to ML: a project layout, declarative classes, an admin and manage.py. Its key command compares two model versions row by row and shows what the new version broke before it ships.</p>
+
+    <div class="case-stats">
+      <div class="case-stat"><b>29 / 11</b><span>rows fixed and broken, even though accuracy rose by 3.6 points</span></div>
+      <div class="case-stat"><b>p = 0.006</b><span>McNemar's exact test: the improvement is not chance</span></div>
+      <div class="case-stat"><b>1,307</b><span>tests in 39 files</span></div>
+    </div>
+
+<h2>Problem</h2>
+<p>A new model is two points more accurate. The average metric stays silent about what matters: it will not tell you that the model also broke forty rows that used to work. Usually those are exactly the cases users complained about last month.</p>
+<p>The second problem is the project itself. It sprawls into scripts: one loads data, another trains, somewhere there is a notebook with a number for a slide deck and a <code>checkpoints/</code> folder no one can match to a commit. There is nothing to compare two versions against.</p>
+<h2>How it works</h2>
+<p>Django once rescued the web from chaos with structure. mlango does the same for ML. The developer declares a model class: fields with hyperparameters and a <code>build()</code> method.</p>
+<pre>class Sentiment(Model):
+    """TF-IDF into logistic regression."""
+    max_features = fields.IntegerField(default=20_000, tunable=True)
+    C = fields.FloatField(default=1.0, min_value=0.0, tunable=True)
+
+    class Meta:
+        dataset = Reviews
+        trainer = "sklearn"
+        task = "classification"
+        features = ["text"]
+
+    def build(self):
+        from sklearn.feature_extraction.text import TfidfVectorizer
+        from sklearn.linear_model import LogisticRegression
+        from sklearn.pipeline import make_pipeline
+        return make_pipeline(
+            TfidfVectorizer(max_features=self.max_features),
+            LogisticRegression(C=self.C),
+        )</pre>
+<p><code>python manage.py train reviews.Sentiment</code> finds the class, fixes the seeds of every generator, splits the data deterministically, trains the model, logs metrics and the git commit, saves the artifact and registers the version. The developer writes <code>build()</code> and four field declarations.</p>
+<h2>Comparing versions</h2>
+<pre>$ python manage.py diff reviews.Sentiment 1 2
+reviews.Sentiment v1 → v2 on 500 rows of reviews.Reviews
+  agreement      92.0%
+  changed        40 row(s)
+    pos → neg                22
+    neg → pos                18
+Against the labels
+  v1     accuracy     0.7700
+  v2     accuracy     0.8060   +0.0360
+  fixed          29 row(s) wrong in v1
+  broke          11 row(s) right in v1
+  verdict        a real improvement: 29 fixed against 11 broken (p=0.006)</pre>
+<p>Accuracy rose by 3.6 points, yet v2 gets wrong 11 rows that v1 got right. McNemar's exact test gives p = 0.006: the improvement is real.</p>
+<p>After training you can ask more:</p>
+<ul>
+<li><code>manage.py explain</code>: what the model looks at;</li>
+<li><code>manage.py drift</code>: whether the data shifted after training;</li>
+<li>shadow mode and <code>diff --from-log</code>: what the candidate would have answered real users;</li>
+<li><code>manage.py diff --eval</code>: whether a prompt edit broke the agent.</li>
+</ul>
+<p><code>--fail-on-regression</code> returns an exit code for CI: if a version broke rows, the check fails. The same rule applies on promotion with <code>promote --check</code>, and <code>--format markdown</code> sends the comparison to the team's pull request.</p>
+<h2>Infrastructure</h2>
+<p>An admin and an API come out of the box: runs, training, sweeps, agent traces and two runs side by side. There are 1,307 tests in 39 files. Tests, CodeQL analysis, docs and releases run as separate workflows. The package is on PyPI with extras for sklearn, torch and anthropic, and <code>mlango startplugin</code> scaffolds a plugin others can install.</p>
+<p>Stack: Python, scikit-learn, PyTorch, FastAPI.</p>
+
+    <h2>Slides</h2>
+    <p>The slides are in Russian.</p>
+    <div class="case-gallery">
+      <figure><img src="../assets/cases/mlango/01.jpg" width="1600" height="1067" alt="mlango, slide 1 of 5: Case cover: manage.py diff output" loading="lazy" data-lightbox /><figcaption>1 / 5. Case cover: manage.py diff output</figcaption></figure>
+      <figure><img src="../assets/cases/mlango/02.jpg" width="1600" height="1067" alt="mlango, slide 2 of 5: Where it started" loading="lazy" data-lightbox /><figcaption>2 / 5. Where it started</figcaption></figure>
+      <figure><img src="../assets/cases/mlango/03.jpg" width="1600" height="1067" alt="mlango, slide 3 of 5: A framework instead of another library" loading="lazy" data-lightbox /><figcaption>3 / 5. A framework instead of another library</figcaption></figure>
+      <figure><img src="../assets/cases/mlango/04.jpg" width="1600" height="1067" alt="mlango, slide 4 of 5: What you can ask after training" loading="lazy" data-lightbox /><figcaption>4 / 5. What you can ask after training</figcaption></figure>
+      <figure><img src="../assets/cases/mlango/05.jpg" width="1600" height="1067" alt="mlango, slide 5 of 5: Admin and API out of the box" loading="lazy" data-lightbox /><figcaption>5 / 5. Admin and API out of the box</figcaption></figure>
+    </div>
+
+    <h2>Code</h2>
+    <p class="case-links"><a href="https://github.com/DrobyshevDev/mlango">GitHub</a><span class="sep">&middot;</span><a href="https://pypi.org/project/mlango/">PyPI</a><span class="sep">&middot;</span><a href="https://drobyshevdev.github.io/mlango/">docs</a></p>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>&copy; 2026 Denis Drobyshev</span>
+    <span class="footer-links">
+      <a href="mailto:drobishev.denis@icloud.com">Email</a>
+      <a href="https://github.com/DenisDrobyshev">GitHub</a>
+      <a href="https://t.me/multiheadselfattention">Telegram</a>
+    </span>
+  </div>
+</footer>
+
+<script src="../assets/matrix.js" defer></script>
+<script src="../assets/cases.js" defer></script>
+</body>
+</html>

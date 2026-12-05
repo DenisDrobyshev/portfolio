@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SellerHelper: анализ ниш для селлеров Wildberries — Денис Дробышев</title>
+<meta name="description" content="Сервис отвечает, стоит ли заходить в нишу на Wildberries: Go, Pivot или Kill. Пять этапов проверки по живым карточкам." />
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/styles-mt.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="site-nav container">
+    <a href="../ru.html">Обо мне</a>
+    <a href="../notes-ru.html">Заметки</a>
+    <a href="../photos-ru.html">Фото</a>
+    <a href="../publications-ru.html">Публикации</a>
+    <a href="https://github.com/DenisDrobyshev">GitHub</a>
+    <a href="sellerhelper.html">EN</a>
+  </nav>
+</header>
+
+<main class="site-main container">
+
+  <a class="back-link" href="../ru.html#cases">&larr; Все кейсы</a>
+
+  <div class="post-header">
+    <h1>SellerHelper: анализ ниш для селлеров Wildberries</h1>
+    <div class="post-meta">Открытый проект &middot; 3 мин</div>
+  </div>
+
+  <article class="post-content">
+    <p class="case-lead">SellerHelper отвечает на вопрос, стоит ли заходить в нишу: Go, Pivot или Kill. Вердикт считается по живым карточкам Wildberries, а не по догадкам нейросети. На каждом этапе видно цифры, из-за которых ниша прошла или упала.</p>
+
+    <div class="case-stats">
+      <div class="case-stat"><b>5</b><span>этапов проверки ниши, у каждого свой порог</span></div>
+      <div class="case-stat"><b>74%</b><span>отзывов в нише «термокружка» у трёх брендов. Отсюда вердикт Pivot</span></div>
+      <div class="case-stat"><b>45</b><span>юнит-тестов, все проходят без сети</span></div>
+    </div>
+
+<h2>Задача</h2>
+<p>Новички проваливаются на выборе товара, ещё до рекламы, карточек и поставок. Инструменты для этого шага делятся на два лагеря. Генераторы бизнес-планов пишут гладкий документ на двадцать страниц, и цифры в нём придуманы. Сервисы аналитики вроде MPStats и Moneyplace показывают дашборд с сотней графиков, а хорошие это цифры или плохие, селлер решает сам.</p>
+<p>В SellerHelper порог зашит в каждый этап. Если ниша его не прошла, видно, на чём она упала.</p>
+<h2>Пять этапов</h2>
+<ol>
+<li>Поиск подниш: подниши из названий карточек, цены и отзывы по каждой.</li>
+<li>Спрос: отзывы топ-карточек, ценовой коридор и тренд по снимкам выдачи. Этап пройден, если спрос выше порога и не падает.</li>
+<li>Конкуренция: доля топ-3 брендов в отзывах, ценовые полосы, слабые места по рейтингу. Рынок не должен быть забит.</li>
+<li>Юнит-экономика: комиссия, логистика, эквайринг, себестоимость, реклама и налог. Порог: маржа от 10% и партия в рамках бюджета.</li>
+<li>Решение: результаты этапов сводятся в один вердикт.</li>
+</ol>
+<p>Вердикт выносит конвейер. Языковая модель только пересказывает готовые цифры простыми словами, а без ключа API это делает шаблон.</p>
+<h2>Пример</h2>
+<p>Ниша «термокружка», бюджет 100 000 ₽. Спрос есть, этап пройден с запасом. Экономика сходится: маржа 97 ₽ со штуки, это 15% при пороге 10%. Конкуренция не проходит: три бренда держат 74% отзывов, окна для входа нет. Итог: Pivot. Конвейер советует не биться с лидерами в лоб и проверить смежную нишу из списка кандидатов.</p>
+<h2>Сбор данных</h2>
+<p>Открытые JSON-эндпоинты Wildberries режут запросы по IP: первый проходит, дальше HTTP 429 и временный бан адреса. Поэтому сборщиков два. Первый открывает страницу поиска в Chrome через Selenium и прокручивает её, пока не догрузятся карточки: отрисованная выдача под этот лимит не попадает. Второй, асинхронный клиент на httpx, ходит в API со случайным экспоненциальным backoff, паузами и прокси.</p>
+<p>Классы CSS-модулей на Wildberries меняются с каждым деплоем, поэтому селекторы цепляются за стабильные подстроки вроде <code>article.product-card</code>. Каждый обход пишет снимок выдачи с общей меткой времени: SQLite по умолчанию, PostgreSQL по желанию. Тренд спроса считается как разница отзывов между снимками. Прошлые снимки задним числом не восстановить, поэтому сбор идёт по расписанию через cron или планировщик Windows.</p>
+<h2>Решения и проверка</h2>
+<p>Концентрацию я считаю по брендам, потому что в карточках поиска есть бренд, а продавца нет. Пороги лежат в коде константами с комментарием: под свою категорию их меняют без переобучения. Комиссии тоже вынесены в параметры со значениями по умолчанию, и реальные условия поставщика подставляются без правки модели.</p>
+<p>Все 45 юнит-тестов проходят без сети: парсинг цен, сохранение снимков, классификация тренда, поиск подниш и каждое условие каждого порога. В CI на каждый пуш запускаются ruff и pytest. Проект поднимается командой <code>docker compose up --build</code> без настройки.</p>
+<h2>Ограничения</h2>
+<p>Тренду нужны минимум два снимка с разницей во времени, иначе этап спроса смотрит только на уровень. Комиссии по умолчанию усреднены по категориям: это первая прикидка, а не бухгалтерский расчёт.</p>
+<p>Стек: Python, FastAPI, Selenium, httpx, SQLAlchemy, Docker.</p>
+
+    <h2>Слайды</h2>
+    
+    <div class="case-gallery">
+      <figure><img src="../assets/cases/sellerhelper/01.jpg" width="1600" height="1067" alt="SellerHelper, слайд 1 из 6: Обложка кейса" loading="lazy" data-lightbox /><figcaption>1 / 6. Обложка кейса</figcaption></figure>
+      <figure><img src="../assets/cases/sellerhelper/02.jpg" width="1600" height="1067" alt="SellerHelper, слайд 2 из 6: Новички проваливаются на выборе товара" loading="lazy" data-lightbox /><figcaption>2 / 6. Новички проваливаются на выборе товара</figcaption></figure>
+      <figure><img src="../assets/cases/sellerhelper/03.jpg" width="1600" height="1067" alt="SellerHelper, слайд 3 из 6: Пять этапов, у каждого свой порог" loading="lazy" data-lightbox /><figcaption>3 / 6. Пять этапов, у каждого свой порог</figcaption></figure>
+      <figure><img src="../assets/cases/sellerhelper/04.jpg" width="1600" height="1067" alt="SellerHelper, слайд 4 из 6: Пример: «термокружка», бюджет 100 000 ₽. Настоящий интерфейс" loading="lazy" data-lightbox /><figcaption>4 / 6. Пример: «термокружка», бюджет 100 000 ₽. Настоящий интерфейс</figcaption></figure>
+      <figure><img src="../assets/cases/sellerhelper/05.jpg" width="1600" height="1067" alt="SellerHelper, слайд 5 из 6: Сбор данных, когда Wildberries отвечает 429" loading="lazy" data-lightbox /><figcaption>5 / 6. Сбор данных, когда Wildberries отвечает 429</figcaption></figure>
+      <figure><img src="../assets/cases/sellerhelper/06.jpg" width="1600" height="1067" alt="SellerHelper, слайд 6 из 6: Решения и проверка" loading="lazy" data-lightbox /><figcaption>6 / 6. Решения и проверка</figcaption></figure>
+    </div>
+
+    <h2>Код</h2>
+    <p class="case-links"><a href="https://github.com/DenisDrobyshev/sellerhelper">GitHub</a></p>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>&copy; 2026 Денис Дробышев</span>
+    <span class="footer-links">
+      <a href="mailto:drobishev.denis@icloud.com">Почта</a>
+      <a href="https://github.com/DenisDrobyshev">GitHub</a>
+      <a href="https://t.me/multiheadselfattention">Telegram</a>
+    </span>
+  </div>
+</footer>
+
+<script src="../assets/matrix.js" defer></script>
+<script src="../assets/cases.js" defer></script>
+</body>
+</html>

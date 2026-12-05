@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SellerHelper: niche analysis for Wildberries sellers — Denis Drobyshev</title>
+<meta name="description" content="A service that tells a seller whether to enter a niche on Wildberries: Go, Pivot or Kill. Five checks on live listings." />
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/styles-mt.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="site-nav container">
+    <a href="../index.html">About</a>
+    <a href="../notes.html">Notes</a>
+    <a href="../photos.html">Photos</a>
+    <a href="../publications.html">Publications</a>
+    <a href="https://github.com/DenisDrobyshev">GitHub</a>
+    <a href="sellerhelper-ru.html">RU</a>
+  </nav>
+</header>
+
+<main class="site-main container">
+
+  <a class="back-link" href="../index.html#cases">&larr; All case studies</a>
+
+  <div class="post-header">
+    <h1>SellerHelper: niche analysis for Wildberries sellers</h1>
+    <div class="post-meta">Open-source project &middot; 4 min</div>
+  </div>
+
+  <article class="post-content">
+    <p class="case-lead">SellerHelper answers one question: should a seller enter this niche? The verdict is Go, Pivot or Kill. It is computed from live Wildberries listings rather than a language model's guesses, and every stage shows the numbers that made the niche pass or fail.</p>
+
+    <div class="case-stats">
+      <div class="case-stat"><b>5</b><span>stages of niche screening, each with its own threshold</span></div>
+      <div class="case-stat"><b>74%</b><span>of reviews in the “thermo mug” niche belong to three brands. Hence Pivot</span></div>
+      <div class="case-stat"><b>45</b><span>unit tests, all of them run offline</span></div>
+    </div>
+
+<h2>Problem</h2>
+<p>Beginners fail at picking a product, before ads, listings or shipments even start. Tools for this step fall into two camps. Business plan generators write a smooth twenty-page document with made-up numbers. Analytics services such as MPStats and Moneyplace show a dashboard with a hundred charts and leave the seller to decide whether the numbers are good or bad.</p>
+<p>In SellerHelper every stage has a threshold built in. If a niche fails it, you see exactly where.</p>
+<h2>Five stages</h2>
+<ol>
+<li>Sub-niche search: sub-niches from listing titles, with prices and reviews for each.</li>
+<li>Demand: reviews of the top listings, the price corridor and the trend across snapshots. It passes when demand is above the threshold and not falling.</li>
+<li>Competition: the top-3 brands' share of reviews, price bands and weak spots by rating. The market must not be saturated.</li>
+<li>Unit economics: commission, logistics, acquiring, cost of goods, ads and tax. Threshold: a margin of 10% or more and a first batch within budget.</li>
+<li>Decision: the stage results are combined into one verdict.</li>
+</ol>
+<p>The pipeline makes the call. A language model only retells the finished numbers in plain words, and without an API key a template does it.</p>
+<h2>Example</h2>
+<p>The “thermo mug” niche with a budget of 100,000 ₽. Demand is there and passes with room to spare. The economics work: a margin of 97 ₽ per unit, which is 15% against a 10% threshold. Competition fails: three brands hold 74% of reviews, so there is no window for a newcomer. The verdict is Pivot. The pipeline advises against fighting the leaders head-on and suggests checking an adjacent niche from the candidate list.</p>
+<h2>Data collection</h2>
+<p>Wildberries' open JSON endpoints throttle by IP: the first request goes through, then comes HTTP 429 and a temporary ban. So there are two collectors. The first opens the search page in Chrome via Selenium and scrolls until the listings load, because the rendered page is not subject to that limit. The second is an async httpx client that calls the API with randomized exponential backoff, pauses and proxies.</p>
+<p>CSS module class names on Wildberries change with every deploy, so selectors hook onto stable substrings such as <code>article.product-card</code>. Every crawl writes a snapshot with a shared timestamp: SQLite by default, PostgreSQL if needed. The demand trend is the difference in review counts between snapshots. Past snapshots cannot be recovered after the fact, so collection runs on a schedule via cron or Windows Task Scheduler.</p>
+<h2>Decisions and tests</h2>
+<p>I measure concentration by brand, because search listings carry the brand but not the seller. Thresholds live in the code as commented constants, so they can be tuned for a category without retraining anything. Commissions are parameters with defaults, and a supplier's real terms plug in without touching the model.</p>
+<p>All 45 unit tests run without network access: price parsing, snapshot storage, trend classification, sub-niche search and every condition of every threshold. CI runs ruff and pytest on every push. The project starts with <code>docker compose up --build</code> and needs no setup.</p>
+<h2>Limitations</h2>
+<p>The trend needs at least two snapshots taken some time apart; otherwise the demand stage looks only at the level. Default commissions are averaged across categories: a first estimate, not an accounting calculation.</p>
+<p>Stack: Python, FastAPI, Selenium, httpx, SQLAlchemy, Docker.</p>
+
+    <h2>Slides</h2>
+    <p>The slides are in Russian.</p>
+    <div class="case-gallery">
+      <figure><img src="../assets/cases/sellerhelper/01.jpg" width="1600" height="1067" alt="SellerHelper, slide 1 of 6: Case cover" loading="lazy" data-lightbox /><figcaption>1 / 6. Case cover</figcaption></figure>
+      <figure><img src="../assets/cases/sellerhelper/02.jpg" width="1600" height="1067" alt="SellerHelper, slide 2 of 6: Beginners fail at picking a product" loading="lazy" data-lightbox /><figcaption>2 / 6. Beginners fail at picking a product</figcaption></figure>
+      <figure><img src="../assets/cases/sellerhelper/03.jpg" width="1600" height="1067" alt="SellerHelper, slide 3 of 6: Five stages, each with its own threshold" loading="lazy" data-lightbox /><figcaption>3 / 6. Five stages, each with its own threshold</figcaption></figure>
+      <figure><img src="../assets/cases/sellerhelper/04.jpg" width="1600" height="1067" alt="SellerHelper, slide 4 of 6: Example: “thermo mug”, budget 100,000 ₽. Real interface" loading="lazy" data-lightbox /><figcaption>4 / 6. Example: “thermo mug”, budget 100,000 ₽. Real interface</figcaption></figure>
+      <figure><img src="../assets/cases/sellerhelper/05.jpg" width="1600" height="1067" alt="SellerHelper, slide 5 of 6: Collecting data when Wildberries answers 429" loading="lazy" data-lightbox /><figcaption>5 / 6. Collecting data when Wildberries answers 429</figcaption></figure>
+      <figure><img src="../assets/cases/sellerhelper/06.jpg" width="1600" height="1067" alt="SellerHelper, slide 6 of 6: Decisions and tests" loading="lazy" data-lightbox /><figcaption>6 / 6. Decisions and tests</figcaption></figure>
+    </div>
+
+    <h2>Code</h2>
+    <p class="case-links"><a href="https://github.com/DenisDrobyshev/sellerhelper">GitHub</a></p>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>&copy; 2026 Denis Drobyshev</span>
+    <span class="footer-links">
+      <a href="mailto:drobishev.denis@icloud.com">Email</a>
+      <a href="https://github.com/DenisDrobyshev">GitHub</a>
+      <a href="https://t.me/multiheadselfattention">Telegram</a>
+    </span>
+  </div>
+</footer>
+
+<script src="../assets/matrix.js" defer></script>
+<script src="../assets/cases.js" defer></script>
+</body>
+</html>

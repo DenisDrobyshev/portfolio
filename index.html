@@ -94,6 +94,51 @@
     </div>
   </section>
 
+  <!-- cases:start -->
+  <section id="cases" class="section">
+    <h2 class="section-title">Case studies</h2>
+    <p class="oss-desc">Write-ups of open projects: the problem, how it works, the numbers and the limits.</p>
+    <div class="card-grid case-grid">
+
+      <a class="card case-card" href="cases/praxis.html">
+        <img class="case-thumb" src="assets/cases/praxis/thumb.jpg" width="800" height="533" alt="Case cover: Praxis" loading="lazy" />
+        <div class="card-title">Praxis: an assistant for Russian law</div>
+        <div class="card-desc">Answers with references to statutes, and an NLI model checks every reference. Hybrid search, a reranker and a graph of cross-references.</div>
+        <div class="card-meta"><span class="card-lang python">Python · RAG</span><span class="card-role">recall@5 1.00</span></div>
+      </a>
+
+      <a class="card case-card" href="cases/sellerhelper.html">
+        <img class="case-thumb" src="assets/cases/sellerhelper/thumb.jpg" width="800" height="533" alt="Case cover: SellerHelper" loading="lazy" />
+        <div class="card-title">SellerHelper: niche analysis for Wildberries</div>
+        <div class="card-desc">Five threshold checks per niche and a Go, Pivot or Kill verdict. Listings are collected with Selenium and httpx, with backoff on 429.</div>
+        <div class="card-meta"><span class="card-lang python">Python · scraping</span><span class="card-role">45 tests</span></div>
+      </a>
+
+      <a class="card case-card" href="cases/mlango.html">
+        <img class="case-thumb" src="assets/cases/mlango/thumb.jpg" width="800" height="533" alt="Case cover: mlango" loading="lazy" />
+        <div class="card-title">mlango: a framework for ML</div>
+        <div class="card-desc">The Django approach for ML projects. Row-by-row version comparison with McNemar's test and a CI gate.</div>
+        <div class="card-meta"><span class="card-lang python">Python · MLOps</span><span class="card-role">29 fixed / 11 broken</span></div>
+      </a>
+
+      <a class="card case-card" href="cases/decisionrl.html">
+        <img class="case-thumb" src="assets/cases/decisionrl/thumb.jpg" width="800" height="533" alt="Case cover: decisionrl" loading="lazy" />
+        <div class="card-title">decisionrl and stadion: RL vs. classical methods</div>
+        <div class="card-desc">Learned policies for pricing, inventory, energy and queues. Each one is measured against a classical method and the exact optimum.</div>
+        <div class="card-meta"><span class="card-lang python">Python · RL</span><span class="card-role">+13.8% profit</span></div>
+      </a>
+
+      <a class="card case-card" href="cases/veloport.html">
+        <img class="case-thumb" src="assets/cases/veloport/thumb.jpg" width="800" height="533" alt="Case cover: veloport" loading="lazy" />
+        <div class="card-title">veloport: a bicycle shop on Django</div>
+        <div class="card-desc">Fitting by height, HTMX filters, stock by store, YooKassa payments, a dashboard and a REST API.</div>
+        <div class="card-meta"><span class="card-lang python">Python · Django</span><span class="card-role">68 tests</span></div>
+      </a>
+
+    </div>
+  </section>
+  <!-- cases:end -->
+
   <section id="opensource" class="section">
     <h2 class="section-title">Open source</h2>
     <p class="oss-desc">Libraries and tooling in the <a href="https://github.com/DrobyshevDev">DrobyshevDev</a> organisation: typed, tested in CI, published under tagged releases.</p>
@@ -102,19 +147,19 @@
       <li class="oss-item">
         <div class="oss-title">decisionrl <span class="role">Author</span></div>
         <div class="oss-desc">Reinforcement learning for operational decisions: pricing, inventory, energy, queues, supply chains. Every applied environment comes with a classical operations-research method that the trained policy is compared against.</div>
-        <div class="oss-meta">Python · PyTorch<span class="sep">·</span><a href="https://github.com/DrobyshevDev/decisionrl">GitHub</a><span class="sep">·</span><a href="https://pypi.org/project/decisionrl/">PyPI</a><span class="sep">·</span><a href="https://drobyshevdev.github.io/decisionrl/">docs</a></div>
+        <div class="oss-meta">Python · PyTorch<span class="sep">·</span><a href="https://github.com/DrobyshevDev/decisionrl">GitHub</a><span class="sep">·</span><a href="https://pypi.org/project/decisionrl/">PyPI</a><span class="sep">·</span><a href="https://drobyshevdev.github.io/decisionrl/">docs</a><span class="sep">·</span><a href="cases/decisionrl.html">case study</a></div>
       </li>
 
       <li class="oss-item">
         <div class="oss-title">stadion <span class="role">Author</span></div>
         <div class="oss-desc">A proving ground for operational decisions: agents are scored against the tuned classical method and the exact optimum, with a confidence interval. "No measurable difference from the classical method" is one of the possible results.</div>
-        <div class="oss-meta">Python · dynamic programming<span class="sep">·</span><a href="https://github.com/DrobyshevDev/stadion">GitHub</a><span class="sep">·</span><a href="https://pypi.org/project/stadion-rl/">PyPI</a></div>
+        <div class="oss-meta">Python · dynamic programming<span class="sep">·</span><a href="https://github.com/DrobyshevDev/stadion">GitHub</a><span class="sep">·</span><a href="https://pypi.org/project/stadion-rl/">PyPI</a><span class="sep">·</span><a href="cases/decisionrl.html">case study</a></div>
       </li>
 
       <li class="oss-item">
         <div class="oss-title">mlango <span class="role">Author</span></div>
         <div class="oss-desc">A framework for ML, analytics and LLM agents, built on Django's philosophy: you declare datasets, models and evaluations, the framework runs, versions and records them.</div>
-        <div class="oss-meta">Python<span class="sep">·</span><a href="https://github.com/DrobyshevDev/mlango">GitHub</a><span class="sep">·</span><a href="https://pypi.org/project/mlango/">PyPI</a><span class="sep">·</span><a href="https://drobyshevdev.github.io/mlango/">docs</a></div>
+        <div class="oss-meta">Python<span class="sep">·</span><a href="https://github.com/DrobyshevDev/mlango">GitHub</a><span class="sep">·</span><a href="https://pypi.org/project/mlango/">PyPI</a><span class="sep">·</span><a href="https://drobyshevdev.github.io/mlango/">docs</a><span class="sep">·</span><a href="cases/mlango.html">case study</a></div>
       </li>
 
       <li class="oss-item">
@@ -126,7 +171,7 @@
       <li class="oss-item">
         <div class="oss-title">praxis <span class="role">Author</span></div>
         <div class="oss-desc">A legal assistant for Russian law with verified citations: hybrid retrieval with reranking, an NLI citation verifier, GraphRAG over cross-references.</div>
-        <div class="oss-meta">Python · FastAPI · RAG<span class="sep">·</span><a href="https://github.com/DrobyshevDev/praxis">GitHub</a></div>
+        <div class="oss-meta">Python · FastAPI · RAG<span class="sep">·</span><a href="https://github.com/DrobyshevDev/praxis">GitHub</a><span class="sep">·</span><a href="cases/praxis.html">case study</a></div>
       </li>
 
       <li class="oss-item">

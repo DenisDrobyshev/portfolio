@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>decisionrl: reinforcement learning for business decisions — Denis Drobyshev</title>
+<meta name="description" content="Pricing, inventory, energy and queues: every learned policy is compared with a classical method and the exact optimum." />
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/styles-mt.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="site-nav container">
+    <a href="../index.html">About</a>
+    <a href="../notes.html">Notes</a>
+    <a href="../photos.html">Photos</a>
+    <a href="../publications.html">Publications</a>
+    <a href="https://github.com/DenisDrobyshev">GitHub</a>
+    <a href="decisionrl-ru.html">RU</a>
+  </nav>
+</header>
+
+<main class="site-main container">
+
+  <a class="back-link" href="../index.html#cases">&larr; All case studies</a>
+
+  <div class="post-header">
+    <h1>decisionrl: reinforcement learning for business decisions</h1>
+    <div class="post-meta">Open-source project &middot; 3 min</div>
+  </div>
+
+  <article class="post-content">
+    <p class="case-lead">Pricing, inventory, energy and queues. I compare every learned policy with a classical operations research method and with the exact optimum. For these checks I built a separate testbed, stadion.</p>
+
+    <div class="case-stats">
+      <div class="case-stat"><b>+13.8%</b><span>profit over the best fixed base-stock policy when demand drifts</span></div>
+      <div class="case-stat"><b>59 / 200</b><span>energy units used by the learned thermostat and by a bang-bang one at the same temperature</span></div>
+      <div class="case-stat"><b>400</b><span>tests, 86% coverage</span></div>
+    </div>
+
+<h2>Problem</h2>
+<p>The rule “raise the price when stock is low” sounds reasonable. On stadion it loses to a fixed price by 8.1%. The confidence interval of the difference, from −3.04 to −1.03, does not cross zero, so this is not noise.</p>
+<pre>$ python examples/scarcity.py
+pricing / scarcity
+  instances        40
+  agent               22.503
+  classical           24.490
+  optimum             26.006
+  score               -1.310   (0 = classical, 1 = optimum;
+                             one point = 1.516, 6.2% of the classical result)
+  agent - classical: -1.987 [-3.038, -1.027] (-8.1%) -&gt; worse
+  agent - optimum: -3.503 [-4.403, -2.670] (-13.5%) -&gt; worse
+  optimum - classical: +1.516 [+1.265, +1.761] (+6.2%) -&gt; better</pre>
+<p>Against other adaptive agents the rule would look decent. That is why I compare against a reference point, not against neighbours on a leaderboard.</p>
+<h2>Three numbers per task</h2>
+<p>Agent: a learned policy or a language model. It gets the same brief as the classical rule, but no tuning budget. Classical: the strongest rule of its class, with its free parameter tuned by search on separate episodes. Optimum: the exact solution by backward induction. The tasks are chosen so that it can be computed exactly.</p>
+<p>The score is normalised: 0 means classical, 1 means optimum. Agent, classical and optimum see the same instances and seeds. The headroom between classical and optimum varies by task: inventory 0.4%, joint-pricing 4.3%, pricing 6.2%, queueing 16.9%, supply-chain 17.3%, energy 26.6%.</p>
+<p>On inventory there is almost nothing to win: an agent with a big gain there has found a bug. On energy the threshold rule leaves a quarter of the battery's value on the table, because it cannot reach the evening peak fully charged.</p>
+<h2>Results</h2>
+<div class="table-wrap"><table>
+<tr><th>task</th><th>policy</th><th>95% interval</th><th>classical</th></tr>
+<tr><th class="group" colspan="4">Classical assumptions break: the policy wins</th></tr>
+<tr><td>Inventory, drifting demand<small>profit</small></td><td class="n">274.0</td><td class="n">247.3 … 280.4</td><td class="n">240.7<small>best fixed base-stock</small></td></tr>
+<tr><td>Microgrid with a battery<small>revenue</small></td><td class="n">20.4</td><td class="n">20.1 … 20.5</td><td class="n">16.7<small>greedy price threshold</small></td></tr>
+<tr><td>Two-echelon supply chain<small>cost</small></td><td class="n">−30.0</td><td class="n">−30.5 … −29.8</td><td class="n">−35.3<small>base-stock at each echelon</small></td></tr>
+<tr><td>Queue admission control<small>value</small></td><td class="n">24.8</td><td class="n">24.6 … 24.9</td><td class="n">23.0<small>best value threshold</small></td></tr>
+<tr><td>Thermostat<small>reward</small></td><td class="n">−62.8</td><td class="n">−122.3 … −24.7</td><td class="n">−305.4<small>bang-bang control</small></td></tr>
+<tr><th class="group" colspan="4">The classical method is already optimal: the policy catches up</th></tr>
+<tr><td>Inventory, stationary demand<small>profit</small></td><td class="n">195.7</td><td class="n">191.2 … 198.3</td><td class="n">196.1<small>exact optimum</small></td></tr>
+<tr><td>Dynamic pricing<small>revenue</small></td><td class="n">25.1</td><td class="n">23.9 … 25.6</td><td class="n">25.5<small>best fixed price</small></td></tr>
+</table></div>
+<p>Interquartile mean over 5 seeds, bootstrap interval. The classical baseline is the best fixed rule of its class, found by search. All numbers are reproduced by <code>examples/verify_applied_claims.py</code>.</p>
+<h2>When RL is not needed</h2>
+<p>When demand is stationary and everything is observable, a base-stock formula, an LP solver or queueing theory is simpler, clearer and provably optimal. On stationary inventory the policy only catches up with the optimum.</p>
+<p>On real data, quarterly US consumption for 1959–2009, the policy beats the best fixed base-stock, because demand grows and no single order level fits every era.</p>
+<h2>Library</h2>
+<p>One interface for more than 30 algorithms: predict, learn, save, load. The core runs on NumPy; PyTorch is needed only for training. 400 tests, 86% coverage, a PyPI package with docs and CI.</p>
+<pre>from decisionrl import make_env, make_agent
+from decisionrl.training import evaluate_policy
+
+env = make_env("InventoryManagement")  # reordering under random demand
+agent = make_agent("ppo", env, seed=0).learn(40_000)
+print(evaluate_policy(agent, make_env("InventoryManagement"),
+                      n_episodes=20))
+# profit at the optimal base-stock level, learned from scratch</pre>
+<p>Stack: Python, NumPy, PyTorch, Gymnasium.</p>
+
+    <h2>Slides</h2>
+    <p>The slides are in Russian.</p>
+    <div class="case-gallery">
+      <figure><img src="../assets/cases/decisionrl/01.jpg" width="1600" height="1067" alt="decisionrl, slide 1 of 5: Case cover" loading="lazy" data-lightbox /><figcaption>1 / 5. Case cover</figcaption></figure>
+      <figure><img src="../assets/cases/decisionrl/02.jpg" width="1600" height="1067" alt="decisionrl, slide 2 of 5: Where it started: “pricier when scarce” against a fixed price" loading="lazy" data-lightbox /><figcaption>2 / 5. Where it started: “pricier when scarce” against a fixed price</figcaption></figure>
+      <figure><img src="../assets/cases/decisionrl/03.jpg" width="1600" height="1067" alt="decisionrl, slide 3 of 5: Three numbers per task" loading="lazy" data-lightbox /><figcaption>3 / 5. Three numbers per task</figcaption></figure>
+      <figure><img src="../assets/cases/decisionrl/04.jpg" width="1600" height="1067" alt="decisionrl, slide 4 of 5: Learned policy vs. the classical method" loading="lazy" data-lightbox /><figcaption>4 / 5. Learned policy vs. the classical method</figcaption></figure>
+      <figure><img src="../assets/cases/decisionrl/05.jpg" width="1600" height="1067" alt="decisionrl, slide 5 of 5: SAC thermostat, when RL is not needed, real data" loading="lazy" data-lightbox /><figcaption>5 / 5. SAC thermostat, when RL is not needed, real data</figcaption></figure>
+    </div>
+
+    <h2>Code</h2>
+    <p class="case-links">decisionrl: <a href="https://github.com/DrobyshevDev/decisionrl">GitHub</a><span class="sep">&middot;</span><a href="https://pypi.org/project/decisionrl/">PyPI</a><span class="sep">&middot;</span><a href="https://drobyshevdev.github.io/decisionrl/">docs</a></p>
+    <p class="case-links">stadion: <a href="https://github.com/DrobyshevDev/stadion">GitHub</a><span class="sep">&middot;</span><a href="https://pypi.org/project/stadion-rl/">PyPI</a></p>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>&copy; 2026 Denis Drobyshev</span>
+    <span class="footer-links">
+      <a href="mailto:drobishev.denis@icloud.com">Email</a>
+      <a href="https://github.com/DenisDrobyshev">GitHub</a>
+      <a href="https://t.me/multiheadselfattention">Telegram</a>
+    </span>
+  </div>
+</footer>
+
+<script src="../assets/matrix.js" defer></script>
+<script src="../assets/cases.js" defer></script>
+</body>
+</html>

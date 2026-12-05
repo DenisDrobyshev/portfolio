@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Praxis: a legal assistant that checks its citations — Denis Drobyshev</title>
+<meta name="description" content="An assistant for Russian law that answers with references to statutes and checks every reference with a separate model." />
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/styles-mt.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="site-nav container">
+    <a href="../index.html">About</a>
+    <a href="../notes.html">Notes</a>
+    <a href="../photos.html">Photos</a>
+    <a href="../publications.html">Publications</a>
+    <a href="https://github.com/DenisDrobyshev">GitHub</a>
+    <a href="praxis-ru.html">RU</a>
+  </nav>
+</header>
+
+<main class="site-main container">
+
+  <a class="back-link" href="../index.html#cases">&larr; All case studies</a>
+
+  <div class="post-header">
+    <h1>Praxis: a legal assistant that checks its citations</h1>
+    <div class="post-meta">Open-source project &middot; 3 min</div>
+  </div>
+
+  <article class="post-content">
+    <p class="case-lead">Praxis answers questions about Russian law with references to specific articles. A separate model checks every reference: does the norm actually support the claim made in the answer? When the law gives no support, Praxis says so.</p>
+
+    <div class="case-stats">
+      <div class="case-stat"><b>12,906</b><span>norms indexed: the Civil, Tax, Labour, Administrative, Criminal and Housing codes and the consumer protection law</span></div>
+      <div class="case-stat"><b>1.00</b><span>recall@5 on the golden set: the right article is always in the top five</span></div>
+      <div class="case-stat"><b>7</b><span>steps between a question and a verified citation</span></div>
+    </div>
+
+<h2>Problem</h2>
+<p>A lawyer has three options today, and each one is awkward. General-purpose chatbots cite articles that do not exist, mix up revisions and are wrong with confidence. Legal reference systems search documents, but drawing the conclusion is still the lawyer's job. Search engines return forums and five-year-old retellings.</p>
+<p>Praxis answers at the speed of a model, yet every reference in the answer can be opened and checked against the current revision.</p>
+<h2>How an answer is built</h2>
+<p>An agent splits the question into search queries. Hybrid search finds candidates with BM25 and BGE-M3 dense embeddings, and the bge-reranker-v2-m3 reranker keeps the best norms. A citation graph then pulls in related articles: search finds Art. 393 on damages, and the graph adds Art. 15, which defines what damages are.</p>
+<p>Every statement in the answer is tied to a norm. The last step is what separates Praxis from a chatbot: an NLI model checks whether the norm supports the claim. Each reference gets a verdict: supports, relevant or contradicts. An unsupported reference is flagged, not hidden.</p>
+<p>The default mode is extractive: the answer is assembled from the verbatim text of the norms. The model has nothing to paraphrase, so it has nothing to hallucinate. LLM synthesis is switched on with an API key and goes through the same check, sentence by sentence.</p>
+<p>A custom parser splits the official text of the codes down to the clause. Each norm has its own address, such as <code>gk-rf:509:3</code>, so an answer points to a clause rather than a whole article.</p>
+<p>The service runs locally with <code>docker compose up app</code>, with no API keys, GPU or network. There is an HTTP API, a Python client and a Windows build.</p>
+<h2>Quality</h2>
+<p>Golden set: 12 questions with reference articles, run through the praxis-eval harness.</p>
+<div class="table-wrap"><table>
+<tr><th>metric</th><th>models on RTX 4060</th><th>offline mode</th></tr>
+<tr><td>recall@5</td><td class="n">1.00</td><td class="n">1.00</td></tr>
+<tr><td>MRR</td><td class="n">1.00</td><td class="n">0.90</td></tr>
+<tr><td>hit-rate</td><td class="n">1.00</td><td class="n">1.00</td></tr>
+<tr><td>mean confidence</td><td class="n">0.88</td><td class="n">0.63</td></tr>
+<tr><td>citation precision</td><td class="n">0.29</td><td class="n">0.40</td></tr>
+</table></div>
+<p>The right norm always lands in the top five. Citation precision is low because the golden set has one article per question, while the system also cites adjacent norms.</p>
+<p>On the full Civil Code (4,717 norms, 18 questions) the real models hold recall@5 at 0.92 and MRR at 0.94. Offline mode drops to a recall of 0.64 at that scale, so real work needs the real models.</p>
+<p>Stack: Python, FastAPI, BM25, BGE-M3, bge-reranker-v2-m3, rubert-NLI, Docker.</p>
+
+    <h2>Slides</h2>
+    <p>The slides are in Russian.</p>
+    <div class="case-gallery">
+      <figure><img src="../assets/cases/praxis/01.jpg" width="1600" height="1067" alt="Praxis, slide 1 of 6: Case cover" loading="lazy" data-lightbox /><figcaption>1 / 6. Case cover</figcaption></figure>
+      <figure><img src="../assets/cases/praxis/02.jpg" width="1600" height="1067" alt="Praxis, slide 2 of 6: Why: a lawyer has three options, each awkward in its own way" loading="lazy" data-lightbox /><figcaption>2 / 6. Why: a lawyer has three options, each awkward in its own way</figcaption></figure>
+      <figure><img src="../assets/cases/praxis/03.jpg" width="1600" height="1067" alt="Praxis, slide 3 of 6: How an answer is built: seven steps between a question and a verified citation" loading="lazy" data-lightbox /><figcaption>3 / 6. How an answer is built: seven steps between a question and a verified citation</figcaption></figure>
+      <figure><img src="../assets/cases/praxis/04.jpg" width="1600" height="1067" alt="Praxis, slide 4 of 6: An answer you can check. Real screenshot of a local run" loading="lazy" data-lightbox /><figcaption>4 / 6. An answer you can check. Real screenshot of a local run</figcaption></figure>
+      <figure><img src="../assets/cases/praxis/05.jpg" width="1600" height="1067" alt="Praxis, slide 5 of 6: Four decisions behind the quality" loading="lazy" data-lightbox /><figcaption>5 / 6. Four decisions behind the quality</figcaption></figure>
+      <figure><img src="../assets/cases/praxis/06.jpg" width="1600" height="1067" alt="Praxis, slide 6 of 6: How I measured quality" loading="lazy" data-lightbox /><figcaption>6 / 6. How I measured quality</figcaption></figure>
+    </div>
+
+    <h2>Code</h2>
+    <p class="case-links"><a href="https://github.com/DrobyshevDev/praxis">GitHub</a></p>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>&copy; 2026 Denis Drobyshev</span>
+    <span class="footer-links">
+      <a href="mailto:drobishev.denis@icloud.com">Email</a>
+      <a href="https://github.com/DenisDrobyshev">GitHub</a>
+      <a href="https://t.me/multiheadselfattention">Telegram</a>
+    </span>
+  </div>
+</footer>
+
+<script src="../assets/matrix.js" defer></script>
+<script src="../assets/cases.js" defer></script>
+</body>
+</html>
