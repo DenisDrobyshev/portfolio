@@ -3,14 +3,17 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Denis Drobyshev</title>
-<meta name="description" content="Denis Drobyshev, Python developer: machine learning and backend. Open source: libraries for ML, LLM agents and operational decisions." />
+<title>Denis Drobyshev — machine learning and Python backends</title>
+<meta name="description" content="Denis Drobyshev: machine learning, data analysis and Python backends. Case studies, open-source libraries and preprints on Zenodo." />
 <meta name="author" content="Denis Drobyshev" />
-<meta property="og:type" content="website" />
+<meta property="og:type" content="profile" />
 <meta property="og:url" content="https://denisdrobyshev.github.io/portfolio/" />
-<meta property="og:title" content="Denis Drobyshev" />
-<meta property="og:description" content="Python developer: machine learning and backend. Open source: libraries for ML, LLM agents and operational decisions." />
-<meta property="og:image" content="https://denisdrobyshev.github.io/portfolio/assets/avatar-photo.jpg" />
+<meta property="og:title" content="Denis Drobyshev — machine learning and Python backends" />
+<meta property="og:description" content="Denis Drobyshev: machine learning, data analysis and Python backends. Case studies, open-source libraries and preprints on Zenodo." />
+<meta property="og:image" content="https://denisdrobyshev.github.io/portfolio/assets/og.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#0b0d11" />
+<link rel="canonical" href="https://denisdrobyshev.github.io/portfolio/" />
 <link rel="alternate" hreflang="en" href="https://denisdrobyshev.github.io/portfolio/" />
 <link rel="alternate" hreflang="ru" href="https://denisdrobyshev.github.io/portfolio/ru.html" />
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -18,217 +21,280 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/styles-mt.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Denis Drobyshev","url":"https://denisdrobyshev.github.io/portfolio/","image":"https://denisdrobyshev.github.io/portfolio/assets/portrait.jpg","email":"mailto:drobishev.denis@icloud.com","sameAs":["https://github.com/DenisDrobyshev","https://orcid.org/0009-0000-0976-1197","https://career.habr.com/denisdrobyshev"]}</script>
 </head>
-<body>
+<body id="top" class="home">
 
 <header class="site-header">
-  <nav class="site-nav container">
-    <a class="active" href="index.html">About</a>
-    <a href="notes.html">Notes</a>
-    <a href="photos.html">Photos</a>
-    <a href="publications.html">Publications</a>
-    <a href="https://github.com/DenisDrobyshev">GitHub</a>
-    <a href="ru.html">RU</a>
-  </nav>
+  <div class="container header-inner">
+    <a class="brand" href="index.html">Denis Drobyshev</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="index.html#cases">Case studies</a>
+      <a href="index.html#code">Code</a>
+      <a href="publications.html">Publications</a>
+      <a href="notes.html">Notes</a>
+      <a href="photos.html">Photos</a>
+      <a href="resume-en.html">CV</a>
+      <a class="lang-switch" href="ru.html" hreflang="ru" lang="ru">RU</a>
+    </nav>
+  </div>
 </header>
 
 <main class="site-main container">
 
-  <section id="about" class="bio-top">
-    <div class="bio-photo"><img src="assets/avatar-photo.jpg" alt="Denis Drobyshev" /></div>
-    <div class="bio-content">
-      <h1>Hi, I'm Denis</h1>
-      <p class="bio-tagline">Python developer: machine learning and backend</p>
-      <p>I work on machine learning and backends in Python: models in scikit-learn and PyTorch, services in Django and FastAPI with PostgreSQL and Docker. I have built object detection on video, segmentation of satellite imagery, geospatial analysis on open data and search over Russian law with citation checks. My open-source code lives in the DrobyshevDev organisation, and four of the libraries are on PyPI.</p>
-      <div class="bio-links">
-        <a href="https://github.com/DenisDrobyshev">GitHub</a><span class="sep">·</span>
-        <a href="https://github.com/DrobyshevDev">DrobyshevDev</a><span class="sep">·</span>
-        <a href="https://t.me/multiheadselfattention">Telegram</a><span class="sep">·</span>
-        <a href="https://career.habr.com/denisdrobyshev">Habr Career</a><span class="sep">·</span>
-        <a href="resume-en.html">CV</a><span class="sep">·</span>
-        <a href="mailto:drobishev.denis@icloud.com">drobishev.denis@icloud.com</a>
+  <section class="hero" aria-labelledby="name">
+    <div>
+      <h1 id="name" class="hero-name">Denis Drobyshev</h1>
+      <p class="hero-position">Machine learning, data analysis and Python backends</p>
+      <p class="hero-lead">I work on machine learning and data analysis in Python, and I turn models into working services with FastAPI or Django. Recent work includes a legal assistant in which an NLI model checks every citation against the text of the law, a reinforcement learning library for pricing and inventory problems, and segmentation of aerial and satellite imagery. The code is on GitHub, and four of the libraries are published on PyPI.</p>
+      <p class="hero-now">Now a master&#x27;s student in applied informatics at MIIGAiK, looking for a data science internship.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#cases">Case studies <span class="arrow" aria-hidden="true">&darr;</span></a>
+        <a class="btn" href="resume-en.html">CV</a>
+        <a class="hero-mail" href="mailto:drobishev.denis@icloud.com">drobishev.denis@icloud.com</a>
       </div>
+    </div>
+    <figure class="hero-photo"><img src="assets/portrait.jpg" width="560" height="700" alt="Denis Drobyshev at his desk" fetchpriority="high" /></figure>
+  </section>
+
+  <section class="facts" aria-label="In numbers">
+    <div class="fact"><b>4</b><span>libraries on PyPI</span></div>
+    <div class="fact"><b>17</b><span>papers with DOIs on Zenodo</span></div>
+    <div class="fact"><b>15</b><span>fixes merged at Farama Foundation</span></div>
+    <div class="fact"><b>27</b><span>modules in the free lemma course</span></div>
+  </section>
+
+  <section id="cases" class="home-section">
+    <div class="section-head">
+      <h2>Case studies</h2>
+      <p>Write-ups of open-source projects: the problem, how it works, the numbers and the limits.</p>
+    </div>
+    <div class="work-grid">
+      <article class="work work-feature">
+        <img src="assets/cases/praxis/thumb.jpg" width="800" height="533" alt="" loading="eager" />
+        <div class="work-body">
+          <span class="work-tag">Python · RAG · FastAPI</span>
+          <h3><a href="cases/praxis.html">Praxis: an assistant for Russian law</a></h3>
+          <p>It answers legal questions with references down to the clause of a statute. A separate NLI model checks whether each cited provision supports the claim, and an unsupported citation is flagged rather than hidden.</p>
+          <div class="work-metric"><b>0.92</b><span>recall@5 with the real models on the full Civil Code (4,717 provisions, 18 test questions)</span></div>
+        </div>
+      </article>
+      <article class="work">
+        <img src="assets/cases/sellerhelper/thumb.jpg" width="800" height="533" alt="" loading="lazy" />
+        <div class="work-body">
+          <span class="work-tag">Python · scraping · LLM</span>
+          <h3><a href="cases/sellerhelper.html">SellerHelper: niche analysis for Wildberries</a></h3>
+          <p>It tells a seller whether a niche is worth entering. Live Wildberries listings go through thresholds for demand, competition and unit economics, and the pipeline returns Go, Pivot or Kill; the language model only puts the finished numbers into plain words.</p>
+          <div class="work-metric"><b>74%</b><span>of reviews in the “thermo mug” niche go to three brands, hence Pivot</span></div>
+        </div>
+      </article>
+      <article class="work">
+        <img src="assets/cases/mlango/thumb.jpg" width="800" height="533" alt="" loading="lazy" />
+        <div class="work-body">
+          <span class="work-tag">Python · MLOps</span>
+          <h3><a href="cases/mlango.html">mlango: the Django approach to ML</a></h3>
+          <p>The framework gives an ML project a fixed layout and compares two model versions row by row, so you see which examples the new version fixed and which it broke. McNemar&#x27;s exact test checks whether the difference is real, and in CI any broken rows fail the build.</p>
+          <div class="work-metric"><b>29 / 11</b><span>rows fixed and broken, even though accuracy rose by 3.6 points</span></div>
+        </div>
+      </article>
+      <article class="work">
+        <img src="assets/cases/decisionrl/thumb.jpg" width="800" height="533" alt="" loading="lazy" />
+        <div class="work-body">
+          <span class="work-tag">Python · RL · operations research</span>
+          <h3><a href="cases/decisionrl.html">decisionrl and stadion: RL vs. classical methods</a></h3>
+          <p>Learned policies for pricing, inventory, energy and queues are measured against a classical operations research method and the exact optimum. Where the classical method is already optimal, the policy only catches up with it, and the case study shows both outcomes.</p>
+          <div class="work-metric"><b>+13.8%</b><span>profit over the best fixed base-stock policy when demand drifts</span></div>
+        </div>
+      </article>
+      <article class="work">
+        <img src="assets/cases/veloport/thumb.jpg" width="800" height="533" alt="" loading="lazy" />
+        <div class="work-body">
+          <span class="work-tag">Python · Django · HTMX</span>
+          <h3><a href="cases/veloport.html">veloport: a bicycle shop on Django</a></h3>
+          <p>An online store with frame sizing by height, filters that update without a page reload, stock by store and YooKassa payments. The shop side gets a dashboard, an admin and a REST API, and one Docker command brings up the site, the database and demo data.</p>
+          <div class="work-metric"><b>68</b><span>pytest tests, CI on every commit</span></div>
+        </div>
+      </article>
     </div>
   </section>
 
-  <section id="projects" class="section">
-    <h2 class="section-title">Selected projects</h2>
-    <div class="card-grid">
-
-      <div class="card">
-        <div class="card-title">GiA — academic journal portal</div>
-        <div class="card-desc">A portal for <i>Izvestia Vuzov. Geodesy and Aerophotography</i> with an issue archive: a generated admin panel, corporate SSO, role-based access, XML metadata export for bibliographic indexing. My thesis, deployed on the university server.</div>
-        <div class="card-meta"><span class="card-lang python">Python · Django</span><span class="card-role">Author · in prod</span></div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">ARC — five-module ecosystem</div>
-        <div class="card-desc">Fitness, library, messenger, social network and dating on a shared core: JWT auth, a realtime messenger over WebSocket, media in S3, subscriptions and referrals, CI and deployment.</div>
-        <div class="card-meta"><span class="card-lang python">Python · FastAPI</span><span class="card-role">Author</span></div>
-      </div>
-
-      <a class="card" href="https://github.com/DenisDrobyshev/approval-service">
-        <div class="card-title">approval-service</div>
-        <div class="card-desc">A content approval service: a state machine, an audit log for every transition, events leaving through a transactional outbox. Idempotency-Key, per-workspace multi-tenant isolation, secrets redacted in logs.</div>
-        <div class="card-meta"><span class="card-lang python">Python · FastAPI</span><span class="card-role">Author</span></div>
-      </a>
-
-      <a class="card" href="https://github.com/DenisDrobyshev/marginpilot">
-        <div class="card-title">MarginPilot</div>
-        <div class="card-desc">Margin control for AI products: per-request LLM cost metering and real-time budgets. Go microservices (hexagonal, gRPC, Kafka), Python analytics, ClickHouse + PostgreSQL + Redis.</div>
-        <div class="card-meta"><span class="card-lang go">Go · gRPC</span><span class="card-role">Author</span></div>
-      </a>
-
-      <a class="card" href="https://github.com/DenisDrobyshev/Detector_app">
-        <div class="card-title">Detector_app</div>
-        <div class="card-desc">Finds events in the frame live: YOLO for detection, InsightFace for face recognition. Works with a webcam or a video file and produces CSV reports.</div>
-        <div class="card-meta"><span class="card-lang python">Python · YOLO</span><span class="card-role">Author</span></div>
-      </a>
-
-      <a class="card" href="https://github.com/DenisDrobyshev/Geomarketing_analysis">
-        <div class="card-title">Geomarketing_analysis</div>
-        <div class="card-desc">A location-selection pipeline: OpenStreetMap data, an H3 hex grid, an attractiveness model in scikit-learn, interactive maps.</div>
-        <div class="card-meta"><span class="card-lang python">Python · scikit-learn</span><span class="card-role">Author</span></div>
-      </a>
-
+  <section id="code" class="home-section">
+    <div class="section-head">
+      <h2>Open source</h2>
+      <a class="more" href="https://github.com/DrobyshevDev">github.com/DrobyshevDev</a>
+      <p>Libraries and a course in the DrobyshevDev organization on GitHub.</p>
     </div>
-  </section>
-
-  <!-- cases:start -->
-  <section id="cases" class="section">
-    <h2 class="section-title">Case studies</h2>
-    <p class="oss-desc">Write-ups of open projects: the problem, how it works, the numbers and the limits.</p>
-    <div class="card-grid case-grid">
-
-      <a class="card case-card" href="cases/praxis.html">
-        <img class="case-thumb" src="assets/cases/praxis/thumb.jpg" width="800" height="533" alt="Case cover: Praxis" loading="lazy" />
-        <div class="card-title">Praxis: an assistant for Russian law</div>
-        <div class="card-desc">Answers with references to statutes, and an NLI model checks every reference. Hybrid search, a reranker and a graph of cross-references.</div>
-        <div class="card-meta"><span class="card-lang python">Python · RAG</span><span class="card-role">recall@5 1.00</span></div>
-      </a>
-
-      <a class="card case-card" href="cases/sellerhelper.html">
-        <img class="case-thumb" src="assets/cases/sellerhelper/thumb.jpg" width="800" height="533" alt="Case cover: SellerHelper" loading="lazy" />
-        <div class="card-title">SellerHelper: niche analysis for Wildberries</div>
-        <div class="card-desc">Five stages per niche, three threshold checks and a Go, Pivot or Kill verdict. Listings are collected with Selenium and httpx, with backoff on 429.</div>
-        <div class="card-meta"><span class="card-lang python">Python · scraping</span><span class="card-role">45 tests</span></div>
-      </a>
-
-      <a class="card case-card" href="cases/mlango.html">
-        <img class="case-thumb" src="assets/cases/mlango/thumb.jpg" width="800" height="533" alt="Case cover: mlango" loading="lazy" />
-        <div class="card-title">mlango: a framework for ML</div>
-        <div class="card-desc">The Django approach for ML projects. Row-by-row version comparison with McNemar's test and a CI gate.</div>
-        <div class="card-meta"><span class="card-lang python">Python · MLOps</span><span class="card-role">29 fixed / 11 broken</span></div>
-      </a>
-
-      <a class="card case-card" href="cases/decisionrl.html">
-        <img class="case-thumb" src="assets/cases/decisionrl/thumb.jpg" width="800" height="533" alt="Case cover: decisionrl" loading="lazy" />
-        <div class="card-title">decisionrl and stadion: RL vs. classical methods</div>
-        <div class="card-desc">Learned policies for pricing, inventory, energy and queues. Each one is measured against a classical method and the exact optimum.</div>
-        <div class="card-meta"><span class="card-lang python">Python · RL</span><span class="card-role">+13.8% profit</span></div>
-      </a>
-
-      <a class="card case-card" href="cases/veloport.html">
-        <img class="case-thumb" src="assets/cases/veloport/thumb.jpg" width="800" height="533" alt="Case cover: veloport" loading="lazy" />
-        <div class="card-title">veloport: a bicycle shop on Django</div>
-        <div class="card-desc">Fitting by height, HTMX filters, stock by store, YooKassa payments, a dashboard and a REST API.</div>
-        <div class="card-meta"><span class="card-lang python">Python · Django</span><span class="card-role">68 tests</span></div>
-      </a>
-
-    </div>
-  </section>
-  <!-- cases:end -->
-
-
-  <section id="opensource" class="section">
-    <h2 class="section-title">Open source</h2>
-    <p class="oss-desc">Libraries and tooling in the <a href="https://github.com/DrobyshevDev">DrobyshevDev</a> organisation: typed, tested in CI, published under tagged releases.</p>
-    <ul class="oss-list">
-
-      <li class="oss-item">
-        <div class="oss-title">decisionrl <span class="role">Author</span></div>
-        <div class="oss-desc">Reinforcement learning for operational decisions: pricing, inventory, energy, queues, supply chains. Every applied environment comes with a classical operations-research method that the trained policy is compared against.</div>
-        <div class="oss-meta">Python · PyTorch<span class="sep">·</span><a href="https://github.com/DrobyshevDev/decisionrl">GitHub</a><span class="sep">·</span><a href="https://pypi.org/project/decisionrl/">PyPI</a><span class="sep">·</span><a href="https://drobyshevdev.github.io/decisionrl/">docs</a><span class="sep">·</span><a href="cases/decisionrl.html">case study</a></div>
+    <ul class="code-list">
+      <li class="code-item">
+        <span class="code-name">decisionrl<small>pip install decisionrl</small></span>
+        <p class="code-desc">Reinforcement learning for operational decisions in pricing, inventory, energy, queues and supply chains, with a classical baseline for every environment.</p>
+        <span class="code-links"><a href="https://github.com/DrobyshevDev/decisionrl">GitHub</a><a href="https://pypi.org/project/decisionrl/">PyPI</a><a href="https://drobyshevdev.github.io/decisionrl/">Docs</a><a href="cases/decisionrl.html">Case study</a></span>
       </li>
-
-      <li class="oss-item">
-        <div class="oss-title">stadion <span class="role">Author</span></div>
-        <div class="oss-desc">A proving ground for operational decisions: agents are scored against the tuned classical method and the exact optimum, with a confidence interval. "No measurable difference from the classical method" is one of the possible results.</div>
-        <div class="oss-meta">Python · dynamic programming<span class="sep">·</span><a href="https://github.com/DrobyshevDev/stadion">GitHub</a><span class="sep">·</span><a href="https://pypi.org/project/stadion-rl/">PyPI</a><span class="sep">·</span><a href="cases/decisionrl.html">case study</a></div>
+      <li class="code-item">
+        <span class="code-name">stadion<small>pip install stadion-rl</small></span>
+        <p class="code-desc">A benchmark for agents on operational problems that scores every result against a tuned classical method and the exact optimum, with a confidence interval.</p>
+        <span class="code-links"><a href="https://github.com/DrobyshevDev/stadion">GitHub</a><a href="https://pypi.org/project/stadion-rl/">PyPI</a><a href="cases/decisionrl.html">Case study</a></span>
       </li>
-
-      <li class="oss-item">
-        <div class="oss-title">mlango <span class="role">Author</span></div>
-        <div class="oss-desc">A framework for ML, analytics and LLM agents, built on Django's philosophy: you declare datasets, models and evaluations, the framework runs, versions and records them.</div>
-        <div class="oss-meta">Python<span class="sep">·</span><a href="https://github.com/DrobyshevDev/mlango">GitHub</a><span class="sep">·</span><a href="https://pypi.org/project/mlango/">PyPI</a><span class="sep">·</span><a href="https://drobyshevdev.github.io/mlango/">docs</a><span class="sep">·</span><a href="cases/mlango.html">case study</a></div>
+      <li class="code-item">
+        <span class="code-name">mlango<small>pip install mlango</small></span>
+        <p class="code-desc">A Django-style framework for ML projects, with a project layout, an admin and row-by-row comparison of model versions.</p>
+        <span class="code-links"><a href="https://github.com/DrobyshevDev/mlango">GitHub</a><a href="https://pypi.org/project/mlango/">PyPI</a><a href="https://drobyshevdev.github.io/mlango/">Docs</a><a href="cases/mlango.html">Case study</a></span>
       </li>
-
-      <li class="oss-item">
-        <div class="oss-title">glia <span class="role">Author</span></div>
-        <div class="oss-desc">A glass-box library for building LLM agents: modern techniques as opt-in primitives, no hidden control flow, zero-dependency core.</div>
-        <div class="oss-meta">Python<span class="sep">·</span><a href="https://github.com/DrobyshevDev/glia">GitHub</a><span class="sep">·</span><a href="https://drobyshevdev.github.io/glia/">docs</a></div>
+      <li class="code-item">
+        <span class="code-name">glia<small>pip install glia-agents</small></span>
+        <p class="code-desc">A small library for LLM agents in which every model and tool call can be logged and replayed; the core has no required dependencies.</p>
+        <span class="code-links"><a href="https://github.com/DrobyshevDev/glia">GitHub</a><a href="https://pypi.org/project/glia-agents/">PyPI</a><a href="https://drobyshevdev.github.io/glia/">Docs</a></span>
       </li>
-
-      <li class="oss-item">
-        <div class="oss-title">praxis <span class="role">Author</span></div>
-        <div class="oss-desc">A legal assistant for Russian law with verified citations: hybrid retrieval with reranking, an NLI citation verifier, GraphRAG over cross-references.</div>
-        <div class="oss-meta">Python · FastAPI · RAG<span class="sep">·</span><a href="https://github.com/DrobyshevDev/praxis">GitHub</a><span class="sep">·</span><a href="cases/praxis.html">case study</a></div>
+      <li class="code-item">
+        <span class="code-name">praxis</span>
+        <p class="code-desc">A legal assistant for Russian law: hybrid search over the codes, reranking, NLI checks on every citation and a FastAPI service.</p>
+        <span class="code-links"><a href="https://github.com/DrobyshevDev/praxis">GitHub</a><a href="cases/praxis.html">Case study</a></span>
       </li>
-
-      <li class="oss-item">
-        <div class="oss-title">lemma <span class="role">Author</span></div>
-        <div class="oss-desc">A free course: a road map through ML, DL and RL, from zero to reading and reproducing research. 27 modules, notebooks checked in CI.</div>
-        <div class="oss-meta">MkDocs · Jupyter<span class="sep">·</span><a href="https://github.com/DrobyshevDev/lemma">GitHub</a><span class="sep">·</span><a href="https://drobyshevdev.github.io/lemma/">site</a></div>
+      <li class="code-item">
+        <span class="code-name">lemma<small>course</small></span>
+        <p class="code-desc">A free course on ML, DL and RL in Russian: 27 modules, with notebooks checked in CI.</p>
+        <span class="code-links"><a href="https://github.com/DrobyshevDev/lemma">GitHub</a><a href="https://drobyshevdev.github.io/lemma/">Site</a></span>
       </li>
-
     </ul>
   </section>
 
-  <section id="experience" class="section">
-    <h2 class="section-title">Experience</h2>
-
-    <div class="job">
-      <div class="job-top"><span class="job-role">Developer / DevOps</span><span class="job-date">2026</span></div>
-      <div class="job-where">MIIGAiK, IT department · systems development and support group</div>
-      <ul>
-        <li>Deployed a Django portal on the university's internal infrastructure: PostgreSQL, Gunicorn behind Nginx, static and media serving.</li>
-        <li>Set up single sign-on with the corporate university account over OpenID Connect.</li>
-        <li>Moved the project to production: secret management, debug off, restricted hosts, system mail.</li>
-      </ul>
+  <section id="publications" class="home-section">
+    <div class="section-head">
+      <h2>Publications</h2>
+      <a class="more" href="publications.html">All publications</a>
+      <p>Seventeen open-access papers on Zenodo covering machine learning, geodata, psychology and mental health, each with a DOI.</p>
     </div>
+    <ul class="pub-mini">
+      <li>
+        <div class="meta">Aug 28, 2026 · Zenodo · doi 10.5281/zenodo.22149238</div>
+        <h3 lang="en"><a href="https://zenodo.org/records/22149238">Spatial Target Leakage in Location Intelligence: Quantifying Cross-Validation Bias from Spatial Autocorrelation</a></h3>
+        <p>Why random cross-validation flatters location models: on a synthetic task R² drops from 0.81 to 0.43 once the folds are split by area.</p>
+      </li>
+      <li>
+        <div class="meta">Sep 3, 2026 · Zenodo · doi 10.5281/zenodo.22288202</div>
+        <h3 lang="en"><a href="https://zenodo.org/records/22288202">Verifiable Rewards in Language Model Training: A Taxonomy of Verifiability, GRPO Limitations, and Paths to Soft Verification</a></h3>
+        <p>Five levels of how verifiable a language task is, and how reward noise degrades GRPO training.</p>
+      </li>
+      <li>
+        <div class="meta">Nov 7, 2026 · Zenodo · doi 10.5281/zenodo.24043971 · with A. Chertovikov and A. Erokhin</div>
+        <h3 lang="en"><a href="https://zenodo.org/records/24043971">The Turning Point in Youth Happiness and Mental Health Across 75 Countries</a></h3>
+        <p>1,129 series from 14 sources show that young people&#x27;s own reports turned around 2022, while records of care and mortality lag behind.</p>
+      </li>
+    </ul>
+  </section>
 
-    <div class="job">
-      <div class="job-top"><span class="job-role">IT support technician</span><span class="job-date">Dec 2024 — Mar 2026</span></div>
-      <div class="job-where">MIIGAiK, Informatisation Office · 1 year 4 months</div>
-      <ul>
-        <li>Administered Windows and Linux workstations and servers in an Active Directory domain.</li>
-        <li>Wrote PowerShell and Bash automation for routine support work.</li>
-      </ul>
+  <section id="experience" class="home-section">
+    <div class="section-head">
+      <h2>Experience and education</h2>
+      <a class="more" href="resume-en.html">Full CV</a>
     </div>
+    <div class="tl-group">Work</div>
+    <ul class="timeline">
+      <li class="tl-item">
+        <span class="tl-date">2026</span>
+        <div>
+          <div class="tl-role">Developer / DevOps</div>
+          <div class="tl-where">MIIGAiK IT department (thesis project)</div>
+          <p class="tl-text">Designed the database and backend of an academic journal portal and put it into production (Django, PostgreSQL, Docker). Set up sign-in through the corporate SSO and XML metadata export for bibliographic databases.</p>
+        </div>
+      </li>
+      <li class="tl-item">
+        <span class="tl-date">Dec 2024 — Mar 2026</span>
+        <div>
+          <div class="tl-role">IT support technician</div>
+          <div class="tl-where">MIIGAiK IT department</div>
+          <p class="tl-text">Administered computers in an Active Directory domain with SCCM and wrote automation scripts in PowerShell and Bash. Helped users and, with the support team, covered technical support at university events.</p>
+        </div>
+      </li>
+      <li class="tl-item">
+        <span class="tl-date">2022 — 2024</span>
+        <div>
+          <div class="tl-role">Internship</div>
+          <div class="tl-where">MIIGAiK internal information systems</div>
+          <p class="tl-text">Built the interface of the student personal account and the core business logic of the university&#x27;s internal systems. Wrote the SQL query that assembles the timetable from several related tables for the university&#x27;s Go services.</p>
+        </div>
+      </li>
+    </ul>
+    <div class="tl-group">Education</div>
+    <ul class="timeline">
+      <li class="tl-item">
+        <span class="tl-date">since 2026</span>
+        <div>
+          <div class="tl-role">Master&#x27;s program, applied informatics</div>
+          <div class="tl-where">MIIGAiK, program “End-to-end digital technologies in real estate management”</div>
+        </div>
+      </li>
+      <li class="tl-item">
+        <span class="tl-date">2022 — 2026</span>
+        <div>
+          <div class="tl-role">Bachelor&#x27;s degree, applied informatics (09.03.03)</div>
+          <div class="tl-where">MIIGAiK, Department of Geoinformatics and Information Security</div>
+          <p class="tl-text">GPA 4.5 out of 5. Thesis: an academic journal portal on Django and PostgreSQL.</p>
+        </div>
+      </li>
+      <li class="tl-item">
+        <span class="tl-date">Dec 2024 — Dec 2025</span>
+        <div>
+          <div class="tl-role">Professional retraining</div>
+          <div class="tl-where">MIIGAiK Digital Department, “Big Data Specialist” qualification</div>
+          <p class="tl-text">Program “Development of geoinformation solutions using artificial intelligence methods”: classical machine learning, neural networks in Keras, spatial data. Final project: choosing a location for a fitness center from OpenStreetMap data.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
 
-    <div class="job">
-      <div class="job-top"><span class="job-role">Backend / web developer</span><span class="job-date">2023 — 2024</span></div>
-      <div class="job-where">Internal university systems, MIIGAiK</div>
-      <ul>
-        <li>Class schedule service: a large SQL query assembling the timetable from several related tables, integrated into the university's internal Go services.</li>
-        <li>Student personal account: schedule, grade book, profile and news, with a responsive interface.</li>
-      </ul>
+  <section id="notes" class="home-section">
+    <div class="section-head">
+      <h2>Notes</h2>
+      <a class="more" href="notes.html">All notes</a>
+      <p>Short pieces on work, time and what they do to the person doing the work.</p>
+    </div>
+    <div class="notes-mini">
+      <article class="note-card">
+        <time datetime="2026-08-24">Aug 24, 2026</time>
+        <blockquote>Achievement does not produce meaning. It spends it.</blockquote>
+        <a href="notes/posle-reliza.html">The emptiness after a release</a>
+      </article>
+      <article class="note-card">
+        <time datetime="2026-08-18">Aug 18, 2026</time>
+        <blockquote>Knowing the count does not speed you up. It sorts.</blockquote>
+        <a href="notes/ostavsheesya-vremya.html">The time that is left</a>
+      </article>
+      <article class="note-card">
+        <time datetime="2026-08-11">Aug 11, 2026</time>
+        <blockquote>Work that runs on views ends where there are none yet.</blockquote>
+        <a href="notes/nikto-ne-smotrit.html">When nobody is looking</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p>I&#x27;m open to data science internship offers and happy to answer questions about the projects and papers. Email is the quickest way to reach me; Telegram works too.</p>
+    <a class="contact-mail" href="mailto:drobishev.denis@icloud.com">drobishev.denis@icloud.com</a>
+    <div class="contact-links">
+      <a href="https://t.me/multiheadselfattention">Telegram</a>
+      <a href="https://github.com/DenisDrobyshev">GitHub</a>
+      <a href="https://github.com/DrobyshevDev">DrobyshevDev</a>
+      <a href="https://orcid.org/0009-0000-0976-1197">ORCID</a>
+      <a href="https://career.habr.com/denisdrobyshev">Habr Career</a>
     </div>
   </section>
 
 </main>
 
 <footer class="site-footer">
-  <div class="container">
-    <span>© 2026 Denis Drobyshev</span>
+  <div class="container footer-inner">
+    <span>&copy; 2026 Denis Drobyshev</span>
     <span class="footer-links">
       <a href="mailto:drobishev.denis@icloud.com">Email</a>
-      <a href="https://github.com/DenisDrobyshev">GitHub</a>
       <a href="https://t.me/multiheadselfattention">Telegram</a>
+      <a href="https://github.com/DenisDrobyshev">GitHub</a>
+      <a href="https://career.habr.com/denisdrobyshev">Habr Career</a>
+      <a href="#top">Back to top</a>
     </span>
   </div>
 </footer>
 
-<script src="assets/matrix.js" defer></script>
 </body>
 </html>

@@ -91,7 +91,7 @@ def fetch() -> list[dict]:
     hits, page = [], 1
     while True:
         query = urllib.parse.urlencode(
-            {"q": f'"{NAME}"', "size": PAGE, "page": page, "sort": "newest"})
+            {"q": f'creators.orcid:"{ORCID}" OR "{NAME}"', "size": PAGE, "page": page, "sort": "newest"})
         payload = get(f"{API}?{query}")
         batch = payload.get("hits", {}).get("hits", [])
         hits.extend(batch)

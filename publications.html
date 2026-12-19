@@ -17,17 +17,21 @@
 <link rel="stylesheet" href="assets/styles-mt.css" />
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body id="top">
 
 <header class="site-header">
-  <nav class="site-nav container">
-    <a href="index.html">About</a>
-    <a href="notes.html">Notes</a>
-    <a href="photos.html">Photos</a>
-    <a class="active" href="publications.html">Publications</a>
-    <a href="https://github.com/DenisDrobyshev">GitHub</a>
-    <a href="publications-ru.html">RU</a>
-  </nav>
+  <div class="container header-inner">
+    <a class="brand" href="index.html">Denis Drobyshev</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="index.html#cases">Case studies</a>
+      <a href="index.html#code">Code</a>
+      <a class="active" aria-current="page" href="publications.html">Publications</a>
+      <a href="notes.html">Notes</a>
+      <a href="photos.html">Photos</a>
+      <a href="resume-en.html">CV</a>
+      <a class="lang-switch" href="publications-ru.html" hreflang="ru" lang="ru">RU</a>
+    </nav>
+  </div>
 </header>
 
 <main class="site-main container">
@@ -39,7 +43,7 @@
 
 <!-- PUBLICATIONS:START -->
   <div class="pub-summary">
-    <div class="pub-stat"><span class="pub-stat-num">16</span><span class="pub-stat-label">papers</span></div>
+    <div class="pub-stat"><span class="pub-stat-num">17</span><span class="pub-stat-label">papers</span></div>
     <div class="pub-stat"><span class="pub-stat-num">6</span><span class="pub-stat-label">co-authors</span></div>
     <div class="pub-stat" data-total="downloads" hidden><span class="pub-stat-num"></span><span class="pub-stat-label">downloads</span></div>
     <div class="pub-stat" data-total="views" hidden><span class="pub-stat-num"></span><span class="pub-stat-label">views</span></div>
@@ -51,7 +55,7 @@
 
   <ol class="pub-list">
     <li class="pub" id="zenodo-24175549" data-id="24175549" data-year="2026" data-authors="Drobyshev, Denis">
-      <div class="pub-index" aria-hidden="true">16</div>
+      <div class="pub-index" aria-hidden="true">17</div>
       <div class="pub-body">
         <div class="pub-top">
           <span class="pub-type">Paper</span>
@@ -73,7 +77,7 @@
     </li>
 
     <li class="pub" id="zenodo-24043971" data-id="24043971" data-year="2026" data-authors="Drobyshev, Denis and Chertovikov, Alexey and Erokhin, Andrey">
-      <div class="pub-index" aria-hidden="true">15</div>
+      <div class="pub-index" aria-hidden="true">16</div>
       <div class="pub-body">
         <div class="pub-top">
           <span class="pub-type">Preprint</span>
@@ -95,7 +99,7 @@
     </li>
 
     <li class="pub" id="zenodo-22925321" data-id="22925321" data-year="2026" data-authors="Drobyshev, Denis O.">
-      <div class="pub-index" aria-hidden="true">14</div>
+      <div class="pub-index" aria-hidden="true">15</div>
       <div class="pub-body">
         <div class="pub-top">
           <span class="pub-type">Preprint</span>
@@ -117,7 +121,7 @@
     </li>
 
     <li class="pub" id="zenodo-22779993" data-id="22779993" data-year="2026" data-authors="Drobyshev, Denis O.">
-      <div class="pub-index" aria-hidden="true">13</div>
+      <div class="pub-index" aria-hidden="true">14</div>
       <div class="pub-body">
         <div class="pub-top">
           <span class="pub-type">Preprint</span>
@@ -132,6 +136,28 @@
           <a class="pub-btn pub-btn-primary" href="https://zenodo.org/records/22779993/files/Drobyshev_2026_Unsupervised_Deployment_Gap.pdf?download=1">PDF</a>
           <a class="pub-btn" href="https://doi.org/10.5281/zenodo.22779993">DOI</a>
           <button class="pub-doi" type="button" data-copy="10.5281/zenodo.22779993" title="Copy DOI">10.5281/zenodo.22779993</button>
+          <button class="pub-btn pub-cite" type="button">Cite</button>
+          <button class="pub-btn pub-more" type="button" aria-expanded="false" hidden>Abstract</button>
+        </div>
+      </div>
+    </li>
+
+    <li class="pub" id="zenodo-22738817" data-id="22738817" data-year="2026" data-authors="Дробышев, Денис Олегович">
+      <div class="pub-index" aria-hidden="true">13</div>
+      <div class="pub-body">
+        <div class="pub-top">
+          <span class="pub-type">Preprint</span>
+          <time datetime="2026-09-14">14 Sep 2026</time>
+          <span class="pub-stats" hidden></span>
+        </div>
+        <h2 class="pub-title"><a href="https://zenodo.org/records/22738817">Пространственное обучение с подкреплением для динамической задачи размещения объектов обслуживания в условиях нестационарного спроса</a></h2>
+        <p class="pub-authors"><span class="pub-me">Дробышев Д. О.</span></p>
+        <div class="pub-abstract"><p>Задача размещения объектов обслуживания состоит в оптимальном выборе местоположений для точек обслуживания населения и является одной из наиболее изученных в исследовании операций. Её динамический вариант, при котором объекты могут открываться и закрываться на многопериодном горизонте планирования с изменяющимся во времени спросом, является NP-трудной задачей и решается преимущественно методами математического программирования, которые плохо масштабируются за пределами нескольких сотен кандидатных точек. Обучение с подкреплением недавно было применено к статическому размещению объектов, однако ни в одной из опубликованных работ не учитывается свойство, фундаментальное для любой реальной пространственной задачи:  пространственная автокорреляция , то есть тенденция ближайших точек демонстрировать сходный спрос, издержки и результаты.</p><p>В настоящей работе предлагается подход SpatialRL-FLP, направленный на интеграцию пространственной статистики в цикл обучения с подкреплением для динамического размещения объектов на графах реальных уличных сетей. Работа вносит три вклада. Во-первых, задача формализуется как марковский процесс принятия решений, состояние которого включает пространственные диагностики (локальные индикаторы пространственной ассоциации). Во-вторых, разрабатывается протокол пространственной валидации для обучения с подкреплением, позволяющий выявлять завышение метрик качества. В-третьих, конструируется механизм формирования вознаграждения на основе нижних границ из исследования операций. Вычислительные эксперименты на синтетических средах с вычислимым точным оптимумом показывают, что предложенный подход достигает стоимостного отношения 1.02 на простых средах (близко к оптимуму) и снижает стоимостное отношение на 13–17 процентных пунктов по сравнению с миопической p-медианой на средах с пространственными режимными сдвигами спроса.</p></div>
+        <ul class="pub-tags"><li>обучение с подкреплением</li><li>задача размещения</li><li>нестационарный спрос</li><li>графовые нейронные сети</li></ul>
+        <div class="pub-actions">
+          <a class="pub-btn pub-btn-primary" href="https://zenodo.org/records/22738817/files/SpatialRL-FLP_Drobyshev_2024.pdf?download=1">PDF</a>
+          <a class="pub-btn" href="https://doi.org/10.5281/zenodo.22738817">DOI</a>
+          <button class="pub-doi" type="button" data-copy="10.5281/zenodo.22738817" title="Copy DOI">10.5281/zenodo.22738817</button>
           <button class="pub-btn pub-cite" type="button">Cite</button>
           <button class="pub-btn pub-more" type="button" aria-expanded="false" hidden>Abstract</button>
         </div>
@@ -406,17 +432,18 @@
 </main>
 
 <footer class="site-footer">
-  <div class="container">
-    <span>© 2026 Denis Drobyshev</span>
+  <div class="container footer-inner">
+    <span>&copy; 2026 Denis Drobyshev</span>
     <span class="footer-links">
       <a href="mailto:drobishev.denis@icloud.com">Email</a>
-      <a href="https://github.com/DenisDrobyshev">GitHub</a>
       <a href="https://t.me/multiheadselfattention">Telegram</a>
+      <a href="https://github.com/DenisDrobyshev">GitHub</a>
+      <a href="https://career.habr.com/denisdrobyshev">Habr Career</a>
+      <a href="#top">Back to top</a>
     </span>
   </div>
 </footer>
 
-<script src="assets/matrix.js" defer></script>
 <script src="assets/publications.js" defer></script>
 </body>
 </html>

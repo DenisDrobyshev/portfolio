@@ -11,17 +11,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../assets/styles-mt.css" />
 </head>
-<body>
+<body id="top">
 
 <header class="site-header">
-  <nav class="site-nav container">
-    <a href="../index.html">About</a>
-    <a class="active" href="../notes.html">Notes</a>
-    <a href="../photos.html">Photos</a>
-    <a href="../publications.html">Publications</a>
-    <a href="https://github.com/DenisDrobyshev">GitHub</a>
-    <a href="ustalost-i-len-ru.html">RU</a>
-  </nav>
+  <div class="container header-inner">
+    <a class="brand" href="../index.html">Denis Drobyshev</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html#cases">Case studies</a>
+      <a href="../index.html#code">Code</a>
+      <a href="../publications.html">Publications</a>
+      <a class="active" aria-current="page" href="../notes.html">Notes</a>
+      <a href="../photos.html">Photos</a>
+      <a href="../resume-en.html">CV</a>
+      <a class="lang-switch" href="ustalost-i-len-ru.html" hreflang="ru" lang="ru">RU</a>
+    </nav>
+  </div>
 </header>
 
 <main class="site-main container">
@@ -52,16 +56,17 @@
 </main>
 
 <footer class="site-footer">
-  <div class="container">
+  <div class="container footer-inner">
     <span>&copy; 2026 Denis Drobyshev</span>
     <span class="footer-links">
       <a href="mailto:drobishev.denis@icloud.com">Email</a>
-      <a href="https://github.com/DenisDrobyshev">GitHub</a>
       <a href="https://t.me/multiheadselfattention">Telegram</a>
+      <a href="https://github.com/DenisDrobyshev">GitHub</a>
+      <a href="https://career.habr.com/denisdrobyshev">Habr Career</a>
+      <a href="#top">Back to top</a>
     </span>
   </div>
 </footer>
 
-<script src="../assets/matrix.js" defer></script>
 </body>
 </html>

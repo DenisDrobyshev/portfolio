@@ -4,24 +4,28 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>When nobody is looking — Denis Drobyshev</title>
-<meta name="description" content="Work that runs on views ends where there are not any yet." />
+<meta name="description" content="Work that runs on views ends where there are none yet." />
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../assets/styles-mt.css" />
 </head>
-<body>
+<body id="top">
 
 <header class="site-header">
-  <nav class="site-nav container">
-    <a href="../index.html">About</a>
-    <a class="active" href="../notes.html">Notes</a>
-    <a href="../photos.html">Photos</a>
-    <a href="../publications.html">Publications</a>
-    <a href="https://github.com/DenisDrobyshev">GitHub</a>
-    <a href="nikto-ne-smotrit-ru.html">RU</a>
-  </nav>
+  <div class="container header-inner">
+    <a class="brand" href="../index.html">Denis Drobyshev</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html#cases">Case studies</a>
+      <a href="../index.html#code">Code</a>
+      <a href="../publications.html">Publications</a>
+      <a class="active" aria-current="page" href="../notes.html">Notes</a>
+      <a href="../photos.html">Photos</a>
+      <a href="../resume-en.html">CV</a>
+      <a class="lang-switch" href="nikto-ne-smotrit-ru.html" hreflang="ru" lang="ru">RU</a>
+    </nav>
+  </div>
 </header>
 
 <main class="site-main container">
@@ -38,7 +42,7 @@
 
     <p>An audience is bad fuel. Not because vanity is bad, but for a mechanical reason: it is not under your control and it arrives years late, if it arrives at all. Fuel that comes irregularly and without your involvement is no good for work that has to happen on a Wednesday evening.</p>
 
-    <p>What follows is predictable. Work that runs on views ends exactly where there are not any yet — at the very start, when there is nowhere for them to come from.</p>
+    <p>What follows is predictable. Work that runs on views ends exactly where there are none yet — at the very start, when there is nowhere for them to come from.</p>
 
     <p>What is left is what can be checked today. Is it clearer now. Does the thing work that did not work yesterday. Did a test pass that did not exist yesterday.</p>
 
@@ -52,16 +56,17 @@
 </main>
 
 <footer class="site-footer">
-  <div class="container">
+  <div class="container footer-inner">
     <span>&copy; 2026 Denis Drobyshev</span>
     <span class="footer-links">
       <a href="mailto:drobishev.denis@icloud.com">Email</a>
-      <a href="https://github.com/DenisDrobyshev">GitHub</a>
       <a href="https://t.me/multiheadselfattention">Telegram</a>
+      <a href="https://github.com/DenisDrobyshev">GitHub</a>
+      <a href="https://career.habr.com/denisdrobyshev">Habr Career</a>
+      <a href="#top">Back to top</a>
     </span>
   </div>
 </footer>
 
-<script src="../assets/matrix.js" defer></script>
 </body>
 </html>

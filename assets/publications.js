@@ -85,7 +85,7 @@
 
   function load(page) {
     var url = 'https://zenodo.org/api/records?size=25&page=' + page +
-      '&q=' + encodeURIComponent('"Drobyshev, Denis"');
+      '&q=' + encodeURIComponent('creators.orcid:"0009-0000-0976-1197" OR "Drobyshev, Denis"');
     return fetch(url, { headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {

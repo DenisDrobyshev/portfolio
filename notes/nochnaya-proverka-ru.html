@@ -11,17 +11,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../assets/styles-mt.css" />
 </head>
-<body>
+<body id="top">
 
 <header class="site-header">
-  <nav class="site-nav container">
-    <a href="../ru.html">Обо мне</a>
-    <a class="active" href="../notes-ru.html">Заметки</a>
-    <a href="../photos-ru.html">Фото</a>
-    <a href="../publications-ru.html">Публикации</a>
-    <a href="https://github.com/DenisDrobyshev">GitHub</a>
-    <a href="nochnaya-proverka.html">EN</a>
-  </nav>
+  <div class="container header-inner">
+    <a class="brand" href="../ru.html">Денис Дробышев</a>
+    <nav class="site-nav" aria-label="Разделы">
+      <a href="../ru.html#cases">Кейсы</a>
+      <a href="../ru.html#code">Код</a>
+      <a href="../publications-ru.html">Публикации</a>
+      <a class="active" aria-current="page" href="../notes-ru.html">Заметки</a>
+      <a href="../photos-ru.html">Фото</a>
+      <a href="../resume.html">Резюме</a>
+      <a class="lang-switch" href="nochnaya-proverka.html" hreflang="en" lang="en">EN</a>
+    </nav>
+  </div>
 </header>
 
 <main class="site-main container">
@@ -52,16 +56,17 @@
 </main>
 
 <footer class="site-footer">
-  <div class="container">
+  <div class="container footer-inner">
     <span>&copy; 2026 Денис Дробышев</span>
     <span class="footer-links">
       <a href="mailto:drobishev.denis@icloud.com">Почта</a>
-      <a href="https://github.com/DenisDrobyshev">GitHub</a>
       <a href="https://t.me/multiheadselfattention">Telegram</a>
+      <a href="https://github.com/DenisDrobyshev">GitHub</a>
+      <a href="https://career.habr.com/denisdrobyshev">Хабр Карьера</a>
+      <a href="#top">Наверх</a>
     </span>
   </div>
 </footer>
 
-<script src="../assets/matrix.js" defer></script>
 </body>
 </html>
