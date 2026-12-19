@@ -39,7 +39,7 @@
     <div class="case-stats">
       <div class="case-stat"><b>29 / 11</b><span>строк починено и сломано, хотя accuracy выросла на 3,6 пункта</span></div>
       <div class="case-stat"><b>p = 0,006</b><span>точный тест Макнемара: улучшение не случайно</span></div>
-      <div class="case-stat"><b>1 307</b><span>тестов в 39 файлах</span></div>
+      <div class="case-stat"><b>1 354</b><span>теста в 38 файлах</span></div>
     </div>
 
 <h2>Задача</h2>
@@ -90,7 +90,7 @@ Against the labels
 </ul>
 <p>Флаг <code>--fail-on-regression</code> даёт код выхода для CI: если версия сломала строки, проверка не проходит. То же правило работает при промоуте через <code>promote --check</code>, а <code>--format markdown</code> отправляет сравнение в pull request к команде.</p>
 <h2>Инфраструктура</h2>
-<p>Админка и API есть из коробки: прогоны, обучение, свипы, трейсы агентов и сравнение двух прогонов бок о бок. Тестов 1 307 в 39 файлах. Тесты, анализ кода CodeQL, документация и релиз идут отдельными воркфлоу. Пакет лежит на PyPI с extras под sklearn, torch и anthropic, а <code>mlango startplugin</code> собирает плагин, который ставят другие.</p>
+<p>Админка и API есть из коробки: прогоны, обучение, свипы, трейсы агентов и сравнение двух прогонов бок о бок. Тестов 1 354 в 38 файлах. Тесты, анализ кода CodeQL, документация и релиз идут отдельными воркфлоу. Пакет лежит на PyPI с extras под sklearn, torch и anthropic, а <code>mlango startplugin</code> собирает плагин, который ставят другие.</p>
 <p>Стек: Python, scikit-learn, PyTorch, FastAPI.</p>
 
     <h2>Слайды</h2>

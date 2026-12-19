@@ -39,7 +39,7 @@
     <div class="case-stats">
       <div class="case-stat"><b>29 / 11</b><span>rows fixed and broken, even though accuracy rose by 3.6 points</span></div>
       <div class="case-stat"><b>p = 0.006</b><span>McNemar's exact test: the improvement is not chance</span></div>
-      <div class="case-stat"><b>1,307</b><span>tests in 39 files</span></div>
+      <div class="case-stat"><b>1,354</b><span>tests in 38 files</span></div>
     </div>
 
 <h2>Problem</h2>
@@ -90,7 +90,7 @@ Against the labels
 </ul>
 <p><code>--fail-on-regression</code> returns an exit code for CI: if a version broke rows, the check fails. The same rule applies on promotion with <code>promote --check</code>, and <code>--format markdown</code> sends the comparison to the team's pull request.</p>
 <h2>Infrastructure</h2>
-<p>An admin and an API come out of the box: runs, training, sweeps, agent traces and two runs side by side. There are 1,307 tests in 39 files. Tests, CodeQL analysis, docs and releases run as separate workflows. The package is on PyPI with extras for sklearn, torch and anthropic, and <code>mlango startplugin</code> scaffolds a plugin others can install.</p>
+<p>An admin and an API come out of the box: runs, training, sweeps, agent traces and two runs side by side. There are 1,354 tests in 38 files. Tests, CodeQL analysis, docs and releases run as separate workflows. The package is on PyPI with extras for sklearn, torch and anthropic, and <code>mlango startplugin</code> scaffolds a plugin others can install.</p>
 <p>Stack: Python, scikit-learn, PyTorch, FastAPI.</p>
 
     <h2>Slides</h2>

@@ -30,7 +30,7 @@
 
   <div class="post-header">
     <h1>Praxis: a legal assistant that checks its citations</h1>
-    <div class="post-meta">Open-source project &middot; 3 min</div>
+    <div class="post-meta">Open-source project &middot; 4 min</div>
   </div>
 
   <article class="post-content">
@@ -38,7 +38,7 @@
 
     <div class="case-stats">
       <div class="case-stat"><b>12,906</b><span>norms indexed: the Civil, Tax, Labour, Administrative, Criminal and Housing codes and the consumer protection law</span></div>
-      <div class="case-stat"><b>1.00</b><span>recall@5 on the golden set: the right article is always in the top five</span></div>
+      <div class="case-stat"><b>1.00</b><span>recall@5 on the golden set: with the real models the right article is always in the top five</span></div>
       <div class="case-stat"><b>7</b><span>steps between a question and a verified citation</span></div>
     </div>
 
@@ -48,20 +48,22 @@
 <h2>How an answer is built</h2>
 <p>An agent splits the question into search queries. Hybrid search finds candidates with BM25 and BGE-M3 dense embeddings, and the bge-reranker-v2-m3 reranker keeps the best norms. A citation graph then pulls in related articles: search finds Art. 393 on damages, and the graph adds Art. 15, which defines what damages are.</p>
 <p>Every statement in the answer is tied to a norm. The last step is what separates Praxis from a chatbot: an NLI model checks whether the norm supports the claim. Each reference gets a verdict: supports, relevant or contradicts. An unsupported reference is flagged, not hidden.</p>
+<p>That is how the check works with the models. In offline mode, which CI and the keyless demo run on, it reduces to word overlap and cannot see a contradiction: on a labelled set it catches none of 19 contradictions and takes eight of them for support. <code>python -m praxis.eval.verifier_runner --heuristic</code> reproduces the numbers.</p>
 <p>The default mode is extractive: the answer is assembled from the verbatim text of the norms. The model has nothing to paraphrase, so it has nothing to hallucinate. LLM synthesis is switched on with an API key and goes through the same check, sentence by sentence.</p>
-<p>A custom parser splits the official text of the codes down to the clause. Each norm has its own address, such as <code>gk-rf:509:3</code>, so an answer points to a clause rather than a whole article.</p>
+<p>The codes are split down to the clause. Each norm has its own address, such as <code class="nw">gk-rf:509:3</code>, so an answer points to a clause rather than a whole article. For now the texts are Wikisource transcriptions, as the <code>edition</code> field in each file says. To check a revision against pravo.gov.ru, the repository has its own parser for the official text.</p>
 <p>The service runs locally with <code>docker compose up app</code>, with no API keys, GPU or network. There is an HTTP API, a Python client and a Windows build.</p>
+<p>On top of search there are applied tools: a pre-trial claim and a statement of claim assembled from the cited norms, calculators for consumer penalties, court fees and interest under Art. 395 of the Civil Code, and a contract checklist. The calculators and the checklist run entirely in the browser, and you can try them without installing anything on the <a href="https://drobyshevdev.github.io/praxis/try/">demo page</a>.</p>
 <h2>Quality</h2>
-<p>Golden set: 12 questions with reference articles, run through the praxis-eval harness.</p>
+<p>Golden set: 18 questions with reference articles, run through the praxis-eval harness.</p>
 <div class="table-wrap"><table>
 <tr><th>metric</th><th>models on RTX 4060</th><th>offline mode</th></tr>
-<tr><td>recall@5</td><td class="n">1.00</td><td class="n">1.00</td></tr>
-<tr><td>MRR</td><td class="n">1.00</td><td class="n">0.90</td></tr>
+<tr><td>recall@5</td><td class="n">1.00</td><td class="n">0.97</td></tr>
+<tr><td>MRR</td><td class="n">1.00</td><td class="n">0.94</td></tr>
 <tr><td>hit-rate</td><td class="n">1.00</td><td class="n">1.00</td></tr>
-<tr><td>mean confidence</td><td class="n">0.88</td><td class="n">0.63</td></tr>
+<tr><td>mean confidence</td><td class="n">0.88</td><td class="n">0.59</td></tr>
 <tr><td>citation precision</td><td class="n">0.29</td><td class="n">0.40</td></tr>
 </table></div>
-<p>The right norm always lands in the top five. Citation precision is low because the golden set has one article per question, while the system also cites adjacent norms.</p>
+<p>With the real models the right norm always lands in the top five. Citation precision is low because the golden set has one article per question, while the system also cites adjacent norms.</p>
 <p>On the full Civil Code (4,717 norms, 18 questions) the real models hold recall@5 at 0.92 and MRR at 0.94. Offline mode drops to a recall of 0.64 at that scale, so real work needs the real models.</p>
 <p>Stack: Python, FastAPI, BM25, BGE-M3, bge-reranker-v2-m3, rubert-NLI, Docker.</p>
 
@@ -77,7 +79,7 @@
     </div>
 
     <h2>Code</h2>
-    <p class="case-links"><a href="https://github.com/DrobyshevDev/praxis">GitHub</a></p>
+    <p class="case-links"><a href="https://github.com/DrobyshevDev/praxis">GitHub</a><span class="sep">&middot;</span><a href="https://drobyshevdev.github.io/praxis/try/">Demo</a></p>
   </article>
 
 </main>
