@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Praxis: a legal assistant that checks its citations — Denis Drobyshev</title>
-<meta name="description" content="An assistant for Russian law that answers with references to statutes and checks every reference with a separate model." />
+<meta name="description" content="Praxis answers questions about Russian law with references to specific clauses. A separate model checks whether each clause supports what the answer says." />
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,31 +34,32 @@
 
   <div class="post-header">
     <h1>Praxis: a legal assistant that checks its citations</h1>
-    <div class="post-meta">Open-source project &middot; 4 min</div>
+    <div class="post-meta">Open-source project &middot; 5 min</div>
   </div>
 
   <article class="post-content">
-    <p class="case-lead">Praxis answers questions about Russian law with references to specific articles. A separate model checks every reference: does the norm actually support the claim made in the answer? When the law gives no support, Praxis says so.</p>
+    <p class="case-lead">Praxis answers questions about Russian law and backs every statement with a reference to a specific clause of the law. A separate model checks whether that clause actually says what the answer claims. When the law gives no support, Praxis says so plainly.</p>
 
     <div class="case-stats">
-      <div class="case-stat"><b>12,906</b><span>norms indexed: the Civil, Tax, Labour, Administrative, Criminal and Housing codes and the consumer protection law</span></div>
-      <div class="case-stat"><b>1.00</b><span>recall@5 on the golden set: with the real models the right article is always in the top five</span></div>
-      <div class="case-stat"><b>7</b><span>steps between a question and a verified citation</span></div>
+      <div class="case-stat"><b>12,906</b><span>norms in the database from seven acts: the Civil, Tax, Labor, Administrative Offenses, Criminal and Housing codes and the consumer protection law</span></div>
+      <div class="case-stat"><b>1.00</b><span>recall@5 with the real models: for every test question the right article is among the top five results</span></div>
+      <div class="case-stat"><b>7</b><span>steps from a question to a verified reference</span></div>
     </div>
 
 <h2>Problem</h2>
-<p>A lawyer has three options today, and each one is awkward. General-purpose chatbots cite articles that do not exist, mix up revisions and are wrong with confidence. Legal reference systems search documents, but drawing the conclusion is still the lawyer's job. Search engines return forums and five-year-old retellings.</p>
-<p>Praxis answers at the speed of a model, yet every reference in the answer can be opened and checked against the current revision.</p>
+<p>An in-house lawyer at a small company, an accountant, or someone in an everyday dispute has three options today, and none of them is convenient. Chatbots such as ChatGPT answer quickly, but they cite articles that do not exist, mix up versions of the law and are wrong in a confident tone. Legal reference systems such as ConsultantPlus find the right documents, but the reader still has to draw the conclusion. Search engines return forums and retellings that went out of date long ago.</p>
+<p>I wanted the speed of a chatbot with the reliability of a reference system. The answer comes right away, and every reference in it can be opened and checked against the text of the law.</p>
 <h2>How an answer is built</h2>
-<p>An agent splits the question into search queries. Hybrid search finds candidates with BM25 and BGE-M3 dense embeddings, and the bge-reranker-v2-m3 reranker keeps the best norms. A citation graph then pulls in related articles: search finds Art. 393 on damages, and the graph adds Art. 15, which defines what damages are.</p>
-<p>Every statement in the answer is tied to a norm. The last step is what separates Praxis from a chatbot: an NLI model checks whether the norm supports the claim. Each reference gets a verdict: supports, relevant or contradicts. An unsupported reference is flagged, not hidden.</p>
-<p>That is how the check works with the models. In offline mode, which CI and the keyless demo run on, it reduces to word overlap and cannot see a contradiction: on a labelled set it catches none of 19 contradictions and takes eight of them for support. <code>python -m praxis.eval.verifier_runner --heuristic</code> reproduces the numbers.</p>
-<p>The default mode is extractive: the answer is assembled from the verbatim text of the norms. The model has nothing to paraphrase, so it has nothing to hallucinate. LLM synthesis is switched on with an API key and goes through the same check, sentence by sentence.</p>
-<p>The codes are split down to the clause. Each norm has its own address, such as <code class="nw">gk-rf:509:3</code>, so an answer points to a clause rather than a whole article. For now the texts are Wikisource transcriptions, as the <code>edition</code> field in each file says. To check a revision against pravo.gov.ru, the repository has its own parser for the official text.</p>
-<p>The service runs locally with <code>docker compose up app</code>, with no API keys, GPU or network. There is an HTTP API, a Python client and a Windows build.</p>
-<p>On top of search there are applied tools: a pre-trial claim and a statement of claim assembled from the cited norms, calculators for consumer penalties, court fees and interest under Art. 395 of the Civil Code, and a contract checklist. The calculators and the checklist run entirely in the browser, and you can try them without installing anything on the <a href="https://drobyshevdev.github.io/praxis/try/">demo page</a>.</p>
+<p>First the program splits the question into several search queries. Search runs in two ways at once: by matching words (the BM25 algorithm) and by meaning (the BGE-M3 model, which finds texts that mean the same thing even when the wording differs). A second model, bge-reranker-v2-m3, then rereads the results and keeps the most relevant norms.</p>
+<p>Articles of the law often refer to each other, and Praxis takes that into account. For example, search finds Art. 393 of the Civil Code on compensation for damages, and that article refers to Art. 15, which defines what counts as damages. Art. 15 then goes into the answer too.</p>
+<p>In the finished answer every statement is tied to a specific norm. In the last step a separate NLI model (it decides whether one statement follows from another) compares the norm with the statement and gives a verdict: supports, relevant or contradicts. Praxis flags a reference that has no support, and the user sees the flag.</p>
+<p>That is how the check works with the real models connected. There is also a lightweight offline mode, which the automated tests and the keyless demo run on. In that mode the check comes down to counting shared words and does not notice contradictions: out of 19 contradictions in a labeled set it caught none and took eight of them for support. You can reproduce these numbers with <code>python -m praxis.eval.verifier_runner --heuristic</code>.</p>
+<p>By default Praxis does not write any text of its own: the answer is assembled from verbatim quotes of the law. The model has nothing to paraphrase, so it has nothing to make up. With an API key for a language model the answer is written as connected prose, but every sentence goes through the same check.</p>
+<p>The codes are broken down to individual clauses. Each clause has its own address: <code class="nw">gk-rf:509:3</code>, for instance, means the Civil Code, Article 509, clause 3. That lets an answer point to the exact clause instead of a whole article. For now the texts come from Wikisource, as the <code>edition</code> field in each file states. To check a version against the official portal pravo.gov.ru, the project has a parser for the official text.</p>
+<p>Praxis runs on an ordinary computer with <code>docker compose up app</code>. It needs no API keys, no GPU and no internet connection. There is also an HTTP API, a Python client and a Windows build.</p>
+<p>Besides answering questions, Praxis handles practical tasks. It drafts a pre-trial claim and a statement of claim from the norms it found, calculates consumer penalties, court fees and interest under Art. 395 of the Civil Code, and checks a contract against a checklist. The calculators and the checklist run right in the browser, and you can try them without installing anything on the <a href="https://drobyshevdev.github.io/praxis/try/">demo page</a>.</p>
 <h2>Quality</h2>
-<p>Golden set: 18 questions with reference articles, run through the praxis-eval harness.</p>
+<p>To measure quality with numbers, I built a test set (a golden set) of 18 questions. For each question the correct article is known in advance, and the set runs through the built-in praxis-eval harness. Recall@5 is the share of questions where the correct article is among the top five results. MRR shows how high it ranks: 1.00 means it is always first. Citation precision is the share of cited references that match the reference answer.</p>
 <div class="table-wrap"><table>
 <tr><th>metric</th><th>models on RTX 4060</th><th>offline mode</th></tr>
 <tr><td>recall@5</td><td class="n">1.00</td><td class="n">0.97</td></tr>
@@ -67,8 +68,9 @@
 <tr><td>mean confidence</td><td class="n">0.88</td><td class="n">0.59</td></tr>
 <tr><td>citation precision</td><td class="n">0.29</td><td class="n">0.40</td></tr>
 </table></div>
-<p>With the real models the right norm always lands in the top five. Citation precision is low because the golden set has one article per question, while the system also cites adjacent norms.</p>
-<p>On the full Civil Code (4,717 norms, 18 questions) the real models hold recall@5 at 0.92 and MRR at 0.94. Offline mode drops to a recall of 0.64 at that scale, so real work needs the real models.</p>
+<p>With the real models running on an RTX 4060 graphics card, the correct article was in the top five results for all 18 questions (recall@5 = 1.00), and MRR = 1.00 means it was ranked first. Citation precision is low for a simple reason: the reference answer lists one article per question, while Praxis also cites related norms that the reference answer does not count.</p>
+<p>I also tested the system on the full Civil Code: 4,717 norms and the same 18 questions. With the real models recall@5 is 0.92 and MRR is 0.94. Offline mode drops to a recall of 0.64 at that scale, so real work needs the real models.</p>
+<p>Praxis does not replace a lawyer. It finds norms and checks that a quote supports a statement, but it does not assess a specific situation or the circumstances of a case.</p>
 <p>Stack: Python, FastAPI, BM25, BGE-M3, bge-reranker-v2-m3, rubert-NLI, Docker.</p>
 
     <h2>Slides</h2>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>decisionrl: reinforcement learning for business decisions — Denis Drobyshev</title>
-<meta name="description" content="Pricing, inventory, energy and queues: every learned policy is compared with a classical method and the exact optimum." />
+<meta name="description" content="decisionrl is a reinforcement learning library for business tasks: pricing, inventory, energy and queues. Learned strategies are compared with classical methods and with the exact optimum." />
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,20 +34,20 @@
 
   <div class="post-header">
     <h1>decisionrl: reinforcement learning for business decisions</h1>
-    <div class="post-meta">Open-source project &middot; 3 min</div>
+    <div class="post-meta">Open-source project &middot; 5 min</div>
   </div>
 
   <article class="post-content">
-    <p class="case-lead">Pricing, inventory, energy and queues. I compare every learned policy with a classical operations research method and with the exact optimum. For these checks I built a separate testbed, stadion.</p>
+    <p class="case-lead">decisionrl is a Python library that teaches a program to make recurring business decisions: what price to set, how much stock to reorder, when to charge a battery, which requests to admit to a queue. The approach is called reinforcement learning (RL): the program tries different actions on a model of the task and gradually finds a profitable strategy. I compare every learned strategy with a classical operations research method, and to compare against the exact optimum I built a separate testbed, stadion.</p>
 
     <div class="case-stats">
-      <div class="case-stat"><b>+13.8%</b><span>profit over the best fixed base-stock policy when demand drifts</span></div>
-      <div class="case-stat"><b>59 / 200</b><span>energy units used by the learned thermostat and by a bang-bang one at the same temperature</span></div>
-      <div class="case-stat"><b>431</b><span>tests, 85% coverage</span></div>
+      <div class="case-stat"><b>+13.8%</b><span>profit compared with the best fixed stock level (base-stock) when demand changes over time</span></div>
+      <div class="case-stat"><b>≈59 / 200</b><span>energy units used by the learned thermostat and by a simple on/off one that just switches heating and cooling, while the room stays at the set temperature (a separate run from the README)</span></div>
+      <div class="case-stat"><b>431</b><span>tests, 85% code coverage</span></div>
     </div>
 
-<h2>Problem</h2>
-<p>The rule “raise the price when stock is low” sounds reasonable. On stadion it loses to a fixed price by 8.1%. The confidence interval of the difference, from −3.04 to −1.03, does not cross zero, so this is not noise.</p>
+<h2>Why compare against a reference</h2>
+<p>Take a simple pricing rule: raise the price when stock runs low and lower it when goods pile up. It sounds reasonable. But on the stadion testbed this rule earns 8.1% less revenue than a single fixed price. The difference is statistically checked: its 95% interval, from −3.04 to −1.03, does not include zero, so the loss is not due to chance.</p>
 <pre>$ python examples/scarcity.py
 pricing / scarcity
   instances        40
@@ -59,30 +59,32 @@ pricing / scarcity
   agent - classical: -1.987 [-3.038, -1.027] (-8.1%) -&gt; worse
   agent - optimum: -3.503 [-4.403, -2.670] (-13.5%) -&gt; worse
   optimum - classical: +1.516 [+1.265, +1.761] (+6.2%) -&gt; better</pre>
-<p>Against other adaptive agents the rule would look decent. That is why I compare against a reference point, not against neighbours on a leaderboard.</p>
+<p>In this output, agent is the revenue of the rule, classical is the revenue of the best fixed price, and optimum is the exact optimum. All three are computed on the same 40 variants of the task.</p>
+<p>Compared only with other rules like it, this rule would look decent. That is why I compare strategies against two references: the classical method and the exact optimum.</p>
 <h2>Three numbers per task</h2>
-<p>Agent: a learned policy or a language model. It gets the same brief as the classical rule, but no tuning budget. Classical: the strongest rule of its class, with its free parameter tuned by search on separate episodes. Optimum: the exact solution by backward induction. The tasks are chosen so that it can be computed exactly.</p>
-<p>The score is normalised: 0 means classical, 1 means optimum. Agent, classical and optimum see the same instances and seeds. The headroom between classical and optimum varies by task: inventory 0.4%, joint-pricing 4.3%, pricing 6.2%, queueing 16.9%, supply-chain 17.3%, energy 26.6%.</p>
-<p>On inventory there is almost nothing to win: an agent with a big gain there has found a bug. On energy the threshold rule leaves a quarter of the battery's value on the table, because it cannot reach the evening peak fully charged.</p>
+<p>For each task stadion computes three results. The agent is a learned strategy or a language model. It gets the same task description as the classical rule, but cannot tune itself to the task in advance. The classical result comes from the best rule of its type, with its parameter tuned by search on separate training runs. The optimum is the exact solution computed by backward induction, that is, by going through every state from the last step back to the first. The tasks are deliberately small so the optimum can be computed exactly.</p>
+<p>The agent's result is placed on a common scale: 0 is the classical result and 1 is the optimum. Agent, classical rule and optimum play on the same task variants with the same random numbers, so the comparison is fair. The gap between the classical result and the optimum differs from task to task: inventory 0.4%, joint pricing and restocking (joint-pricing) 4.3%, pricing 6.2%, queueing 16.9%, supply chain 17.3%, battery energy 26.6%.</p>
+<p>This gap shows how much there is to gain at all. In the inventory task the classical formula is nearly optimal, so if an agent shows a big improvement there, there is most likely a bug in the code. In the battery task the rule “charge when electricity is cheap” loses a quarter of the possible gain, because it cannot plan to be fully charged for the evening price peak.</p>
 <h2>Results</h2>
+<p>The table compares learned strategies from decisionrl with the best classical rule on seven applied tasks.</p>
 <div class="table-wrap"><table>
-<tr><th>task</th><th>policy</th><th>95% interval</th><th>classical</th></tr>
-<tr><th class="group" colspan="4">Classical assumptions break: the policy wins</th></tr>
-<tr><td>Inventory, drifting demand<small>profit</small></td><td class="n">274.0</td><td class="n">247.3 … 280.4</td><td class="n">240.7<small>best fixed base-stock</small></td></tr>
-<tr><td>Microgrid with a battery<small>revenue</small></td><td class="n">20.4</td><td class="n">20.1 … 20.5</td><td class="n">16.7<small>greedy price threshold</small></td></tr>
-<tr><td>Two-echelon supply chain<small>cost</small></td><td class="n">−30.0</td><td class="n">−30.5 … −29.8</td><td class="n">−35.3<small>base-stock at each echelon</small></td></tr>
+<tr><th>task</th><th>learned strategy</th><th>95% interval</th><th>classical</th></tr>
+<tr><th class="group" colspan="4">The conditions the classical method assumes do not hold: the learned strategy wins</th></tr>
+<tr><td>Inventory, changing demand<small>profit</small></td><td class="n">274.0</td><td class="n">247.3 … 280.4</td><td class="n">240.7<small>best fixed base-stock</small></td></tr>
+<tr><td>Microgrid with a battery<small>revenue</small></td><td class="n">20.4</td><td class="n">20.1 … 20.5</td><td class="n">16.7<small>electricity price threshold</small></td></tr>
+<tr><td>Two-stage supply chain<small>cost</small></td><td class="n">−30.0</td><td class="n">−30.5 … −29.8</td><td class="n">−35.3<small>base-stock at each stage</small></td></tr>
 <tr><td>Queue admission control<small>value</small></td><td class="n">24.8</td><td class="n">24.6 … 24.9</td><td class="n">23.0<small>best value threshold</small></td></tr>
-<tr><td>Thermostat<small>reward</small></td><td class="n">−62.8</td><td class="n">−122.3 … −24.7</td><td class="n">−305.4<small>bang-bang control</small></td></tr>
-<tr><th class="group" colspan="4">The classical method is already optimal: the policy catches up</th></tr>
-<tr><td>Inventory, stationary demand<small>profit</small></td><td class="n">195.7</td><td class="n">191.2 … 198.3</td><td class="n">196.1<small>exact optimum</small></td></tr>
+<tr><td>Thermostat<small>reward</small></td><td class="n">−62.8</td><td class="n">−122.3 … −24.7</td><td class="n">−305.4<small>on/off control</small></td></tr>
+<tr><th class="group" colspan="4">The classical method is already optimal: the learned strategy reaches its level</th></tr>
+<tr><td>Inventory, steady demand<small>profit</small></td><td class="n">195.7</td><td class="n">191.2 … 198.3</td><td class="n">196.1<small>exact optimum</small></td></tr>
 <tr><td>Dynamic pricing<small>revenue</small></td><td class="n">25.1</td><td class="n">23.9 … 25.6</td><td class="n">25.5<small>best fixed price</small></td></tr>
 </table></div>
-<p>Interquartile mean over 5 seeds, bootstrap interval. The classical baseline is the best fixed rule of its class, found by search. All numbers are reproduced by <code>examples/verify_applied_claims.py</code>.</p>
+<p>Each strategy's figure is the interquartile mean over 5 runs with different random seeds: the average of the middle half of the results, without the extremes. The interval is a bootstrap interval. Classical here means the best fixed rule of its type, found by search. All numbers are reproduced by <code>examples/verify_applied_claims.py</code>.</p>
 <h2>When RL is not needed</h2>
-<p>When demand is stationary and everything is observable, a base-stock formula, an LP solver or queueing theory is simpler, clearer and provably optimal. On stationary inventory the policy only catches up with the optimum.</p>
-<p>On real data, quarterly US consumption for 1959–2009, the policy beats the best fixed base-stock, because demand grows and no single order level fits every era.</p>
+<p>Reinforcement learning is not always the right tool. When demand is steady and everything that affects the decision is known, a base-stock formula, a linear programming solver or queueing theory is simpler and clearer, and its answer is provably optimal. On the steady-demand inventory task the learned strategy only catches up with the optimum.</p>
+<p>Real data tell a different story. I ran the inventory task on quarterly US consumption data for 1959–2009. Here the learned strategy beats the best fixed stock level, because demand grows over those years and no single fixed level suits the whole period.</p>
 <h2>Library</h2>
-<p>One interface for more than 30 algorithms: predict, learn, save, load. The core runs on NumPy; PyTorch is needed only for training. 431 tests, 85% coverage, a PyPI package with docs and CI.</p>
+<p>decisionrl has more than 30 algorithms, all with the same interface: predict, learn, save, load. The core is written in NumPy, and PyTorch is needed only to train neural networks. The project has 431 tests and 85% code coverage. The package is published on PyPI, with documentation and automated checks on every code change.</p>
 <pre>from decisionrl import make_env, make_agent
 from decisionrl.training import evaluate_policy
 

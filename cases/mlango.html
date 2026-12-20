@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>mlango: a framework for ML models and agents — Denis Drobyshev</title>
-<meta name="description" content="An ML framework built on the Django approach. It shows what a new model version broke before it ships." />
+<meta name="description" content="mlango is a framework for machine learning projects modeled on Django. It compares two model versions example by example and shows what the new version broke before it is released." />
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,23 +34,23 @@
 
   <div class="post-header">
     <h1>mlango: a framework for ML models and agents</h1>
-    <div class="post-meta">Open-source project &middot; 3 min</div>
+    <div class="post-meta">Open-source project &middot; 4 min</div>
   </div>
 
   <article class="post-content">
-    <p class="case-lead">mlango brings the Django approach to ML: a project layout, declarative classes, an admin and manage.py. Its key command compares two model versions row by row and shows what the new version broke before it ships.</p>
+    <p class="case-lead">mlango is a Python framework for machine learning projects. It follows the model of Django, the well-known web framework: every project has the same structure, models are described as classes, and everything is managed through one manage.py command. Its main feature compares two versions of a model example by example. You see what the new version fixed and what it broke before it is released.</p>
 
     <div class="case-stats">
-      <div class="case-stat"><b>29 / 11</b><span>rows fixed and broken, even though accuracy rose by 3.6 points</span></div>
-      <div class="case-stat"><b>p = 0.006</b><span>McNemar's exact test: the improvement is not chance</span></div>
-      <div class="case-stat"><b>1,354</b><span>tests in 38 files</span></div>
+      <div class="case-stat"><b>29 / 11</b><span>examples the new version fixed and broke, even though overall accuracy rose by 3.6 points</span></div>
+      <div class="case-stat"><b>p = 0.006</b><span>from McNemar's exact test: the difference is unlikely to be due to chance</span></div>
+      <div class="case-stat"><b>1,354</b><span>automated tests in 38 files</span></div>
     </div>
 
 <h2>Problem</h2>
-<p>A new model is two points more accurate. The average metric stays silent about what matters: it will not tell you that the model also broke forty rows that used to work. Usually those are exactly the cases users complained about last month.</p>
-<p>The second problem is the project itself. It sprawls into scripts: one loads data, another trains, somewhere there is a notebook with a number for a slide deck and a <code>checkpoints/</code> folder no one can match to a commit. There is nothing to compare two versions against.</p>
+<p>Say a new version of a model is a couple of points more accurate than the old one. The average metric will not show that the model also started getting forty examples wrong that it used to handle. Often those are exactly the cases users complained about last month.</p>
+<p>The second problem is how ML projects are usually organized. Over time they turn into a pile of unrelated scripts: one loads the data, another trains the model, somewhere there is a notebook with a number for a slide deck and a <code>checkpoints/</code> folder that nobody can match to a version of the code. Nobody recorded how one model version differs from another, so there is no way to compare them.</p>
 <h2>How it works</h2>
-<p>Django once rescued the web from chaos with structure. mlango does the same for ML. The developer declares a model class: fields with hyperparameters and a <code>build()</code> method.</p>
+<p>In web development Django solved a similar problem by giving projects a common structure. mlango brings that approach to machine learning. The developer describes a model as a class: the fields hold the hyperparameters (the training settings), and the <code>build()</code> method assembles the model itself. Below is an example of a model that detects the sentiment of reviews.</p>
 <pre>class Sentiment(Model):
     """TF-IDF into logistic regression."""
     max_features = fields.IntegerField(default=20_000, tunable=True)
@@ -70,7 +70,7 @@
             TfidfVectorizer(max_features=self.max_features),
             LogisticRegression(C=self.C),
         )</pre>
-<p><code>python manage.py train reviews.Sentiment</code> finds the class, fixes the seeds of every generator, splits the data deterministically, trains the model, logs metrics and the git commit, saves the artifact and registers the version. The developer writes <code>build()</code> and four field declarations.</p>
+<p>From there one command, <code>python manage.py train reviews.Sentiment</code>, does the rest. It finds the class, fixes the seeds of the random number generators so the result can be reproduced, splits the data into training and validation sets the same way every time, trains the model, records the metrics and the current git commit, saves the trained model and registers it as a new version. The developer only writes <code>build()</code> and four field declarations.</p>
 <h2>Comparing versions</h2>
 <pre>$ python manage.py diff reviews.Sentiment 1 2
 reviews.Sentiment v1 → v2 on 500 rows of reviews.Reviews
@@ -84,17 +84,17 @@ Against the labels
   fixed          29 row(s) wrong in v1
   broke          11 row(s) right in v1
   verdict        a real improvement: 29 fixed against 11 broken (p=0.006)</pre>
-<p>Accuracy rose by 3.6 points, yet v2 gets wrong 11 rows that v1 got right. McNemar's exact test gives p = 0.006: the improvement is real.</p>
-<p>After training you can ask more:</p>
+<p>This is what a comparison of two versions on 500 examples looks like. Overall accuracy rose from 0.7700 to 0.8060, or 3.6 points. The example-by-example comparison shows more: the new version fixed 29 of the old version's mistakes and got 11 examples wrong that the old one got right. McNemar's exact test checks whether a difference like this could be chance. It gives p = 0.006, so the difference is unlikely to be due to chance.</p>
+<p>After training you can also find out:</p>
 <ul>
-<li><code>manage.py explain</code>: what the model looks at;</li>
-<li><code>manage.py drift</code>: whether the data shifted after training;</li>
-<li>shadow mode and <code>diff --from-log</code>: what the candidate would have answered real users;</li>
-<li><code>manage.py diff --eval</code>: whether a prompt edit broke the agent.</li>
+<li><code>manage.py explain</code>: which features the model pays attention to;</li>
+<li><code>manage.py drift</code>: whether the incoming data has changed since training;</li>
+<li>shadow mode and <code>diff --from-log</code>: how the new version would have answered real users if run alongside the one in production;</li>
+<li><code>manage.py diff --eval</code>: whether a prompt edit broke an LLM agent.</li>
 </ul>
-<p><code>--fail-on-regression</code> returns an exit code for CI: if a version broke rows, the check fails. The same rule applies on promotion with <code>promote --check</code>, and <code>--format markdown</code> sends the comparison to the team's pull request.</p>
+<p>The comparison can be built into CI, the automated checks that run on every code change. With <code>--fail-on-regression</code> the command exits with an error if the new version broke anything, and the check fails. The same rule applies when a version is released with <code>promote --check</code>. With <code>--format markdown</code> the comparison goes into the pull request, where the whole team can see it.</p>
 <h2>Infrastructure</h2>
-<p>An admin and an API come out of the box: runs, training, sweeps, agent traces and two runs side by side. There are 1,354 tests in 38 files. Tests, CodeQL analysis, docs and releases run as separate workflows. The package is on PyPI with extras for sklearn, torch and anthropic, and <code>mlango startplugin</code> scaffolds a plugin others can install.</p>
+<p>A web admin and an API are ready right after installation. They show training runs, hyperparameter searches, step-by-step records of agent runs and two runs side by side. The project has 1,354 tests in 38 files. Tests, CodeQL security analysis, documentation builds and releases run on GitHub as separate workflows. The package is published on PyPI, the Python package index, with optional dependency sets for scikit-learn, PyTorch and LLM agents. The <code>mlango startplugin</code> command creates a plugin skeleton that others can then install.</p>
 <p>Stack: Python, scikit-learn, PyTorch, FastAPI.</p>
 
     <h2>Slides</h2>

@@ -4,18 +4,39 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>CV — Denis Drobyshev</title>
-<meta name="description" content="CV: Denis Drobyshev, data science and machine learning intern. Python, scikit-learn, PyTorch, SQL." />
+<meta name="description" content="CV of Denis Drobyshev, Python developer working on machine learning and data analysis. Python, scikit-learn, PyTorch, SQL, FastAPI, Django." />
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-<link rel="stylesheet" href="assets/styles.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles-mt.css" />
 </head>
-<body>
-<div class="wrap">
+<body id="top" class="cv-page">
 
-  <span class="lang"><a href="resume.html">Русский</a></span>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">Denis Drobyshev</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="index.html#cases">Case studies</a>
+      <a href="index.html#code">Code</a>
+      <a href="publications.html">Publications</a>
+      <a href="notes.html">Notes</a>
+      <a href="photos.html">Photos</a>
+      <a class="active" aria-current="page" href="resume-en.html">CV</a>
+      <a class="lang-switch" href="resume.html" hreflang="ru" lang="ru">RU</a>
+    </nav>
+  </div>
+</header>
+
+<main class="site-main">
+<div class="container cv">
+
 
   <div class="cv-head">
+    <img class="cv-photo" src="assets/portrait.jpg" width="560" height="700" alt="Denis Drobyshev" />
+    <div class="cv-head-text">
     <h1>Denis Drobyshev</h1>
-    <div class="role">Data science and machine learning intern</div>
+    <div class="role">Python developer: machine learning and data analysis</div>
     <div class="links">
       <a href="mailto:drobishev.denis@icloud.com">drobishev.denis@icloud.com</a><span class="sep">·</span>
       <a href="https://t.me/multiheadselfattention">Telegram</a><span class="sep">·</span>
@@ -23,14 +44,17 @@
       <a href="https://github.com/DrobyshevDev">DrobyshevDev</a><span class="sep">·</span>
       <span class="rest">Moscow</span>
     </div>
+    </div>
+    <button class="btn cv-print" type="button" onclick="window.print()">Save as PDF</button>
   </div>
 
   <h2>About</h2>
   <p class="rest">
-    I work on machine learning and data analysis in Python. In 2026 I graduated from MIIGAiK with a bachelor's
-    degree in applied informatics, and during my studies I completed a retraining program as a big data
-    specialist. My projects are on GitHub, and four of my libraries are published on PyPI. I am looking for a
-    data science internship.
+    I build machine learning models and data analysis in Python and turn them into working services with
+    FastAPI and Django. In 2026 I graduated from MIIGAiK with a bachelor's degree in applied informatics,
+    and I am now in the master's program there. During my bachelor's I completed a retraining program as a
+    big data specialist. My projects are on GitHub, and four of my libraries are published on PyPI. I am open
+    to job offers.
   </p>
 
   <h2>Skills</h2>
@@ -143,7 +167,7 @@
 
   <div class="job">
     <div class="top">
-      <span class="what">Production internship</span>
+      <span class="what">Production practice</span>
       <span class="when">2022 — 2024</span>
     </div>
     <div class="where">MIIGAiK internal information systems</div>
@@ -174,7 +198,7 @@
   <h2>Achievements</h2>
   <ul class="rest" style="padding-left:1.05rem">
     <li>Author of <a href="https://github.com/DrobyshevDev/lemma">lemma</a>, a free 27-module course on ML, DL and RL.</li>
-    <li>Fixes accepted into <a href="https://github.com/Farama-Foundation/Gymnasium/pull/1669">Gymnasium</a> and <a href="https://github.com/Farama-Foundation/Shimmy/pull/157">Shimmy</a> (Farama Foundation).</li>
+    <li>15 fixes merged into 9 Farama Foundation reinforcement learning libraries, including <a href="https://github.com/Farama-Foundation/Gymnasium/pull/1669">Gymnasium</a> and <a href="https://github.com/Farama-Foundation/Shimmy/pull/157">Shimmy</a>.</li>
   </ul>
 
   <h2>Other</h2>
@@ -182,8 +206,21 @@
     <li>I enjoy cycling trips and fishing, and I read books.</li>
   </ul>
 
-  <p class="backlink" style="margin-top:2.5rem"><a href="index.html">← home</a></p>
 
 </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>&copy; 2026 Denis Drobyshev</span>
+    <span class="footer-links">
+      <a href="mailto:drobishev.denis@icloud.com">Email</a>
+      <a href="https://t.me/multiheadselfattention">Telegram</a>
+      <a href="https://github.com/DenisDrobyshev">GitHub</a>
+      <a href="https://career.habr.com/denisdrobyshev">Habr Career</a>
+      <a href="#top">Back to top</a>
+    </span>
+  </div>
+</footer>
 </body>
 </html>

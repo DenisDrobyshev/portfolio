@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Denis Drobyshev — machine learning and Python backends</title>
-<meta name="description" content="Denis Drobyshev: machine learning, data analysis and Python backends. Case studies, open-source libraries and preprints on Zenodo." />
+<title>Denis Drobyshev — Python developer, machine learning and data analysis</title>
+<meta name="description" content="Denis Drobyshev, Python developer working on machine learning and data analysis. Open-source projects, libraries and papers." />
 <meta name="author" content="Denis Drobyshev" />
 <meta property="og:type" content="profile" />
 <meta property="og:url" content="https://denisdrobyshev.github.io/portfolio/" />
-<meta property="og:title" content="Denis Drobyshev — machine learning and Python backends" />
-<meta property="og:description" content="Denis Drobyshev: machine learning, data analysis and Python backends. Case studies, open-source libraries and preprints on Zenodo." />
+<meta property="og:title" content="Denis Drobyshev — Python developer, machine learning and data analysis" />
+<meta property="og:description" content="Denis Drobyshev, Python developer working on machine learning and data analysis. Open-source projects, libraries and papers." />
 <meta property="og:image" content="https://denisdrobyshev.github.io/portfolio/assets/og.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#0b0d11" />
@@ -45,9 +45,9 @@
   <section class="hero" aria-labelledby="name">
     <div>
       <h1 id="name" class="hero-name">Denis Drobyshev</h1>
-      <p class="hero-position">Machine learning, data analysis and Python backends</p>
-      <p class="hero-lead">I work on machine learning and data analysis in Python, and I turn models into working services with FastAPI or Django. Recent work includes a legal assistant in which an NLI model checks every citation against the text of the law, a reinforcement learning library for pricing and inventory problems, and segmentation of aerial and satellite imagery. The code is on GitHub, and four of the libraries are published on PyPI.</p>
-      <p class="hero-now">Now a master&#x27;s student in applied informatics at MIIGAiK, looking for a data science internship.</p>
+      <p class="hero-position">Python developer: machine learning and data analysis</p>
+      <p class="hero-lead">I write programs that learn from data and turn them into finished services people can use. For example, I built an assistant for Russian law: it answers a question and checks on its own that every statute it cites actually supports the answer. The code is open on GitHub, and four of my libraries can be installed from PyPI.</p>
+      <p class="hero-now">Master&#x27;s student at MIIGAiK, open to job offers.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#cases">Case studies <span class="arrow" aria-hidden="true">&darr;</span></a>
         <a class="btn" href="resume-en.html">CV</a>
@@ -59,15 +59,15 @@
 
   <section class="facts" aria-label="In numbers">
     <div class="fact"><b>4</b><span>libraries on PyPI</span></div>
-    <div class="fact"><b>17</b><span>papers with DOIs on Zenodo</span></div>
-    <div class="fact"><b>15</b><span>fixes merged at Farama Foundation</span></div>
+    <div class="fact"><b>17</b><span>papers and preprints on Zenodo</span></div>
+    <div class="fact"><b>15</b><span>fixes merged into Farama Foundation libraries</span></div>
     <div class="fact"><b>27</b><span>modules in the free lemma course</span></div>
   </section>
 
   <section id="cases" class="home-section">
     <div class="section-head">
       <h2>Case studies</h2>
-      <p>Write-ups of open-source projects: the problem, how it works, the numbers and the limits.</p>
+      <p>Five projects: the problem each one solves, how it works and what came out of it.</p>
     </div>
     <div class="work-grid">
       <article class="work work-feature">
@@ -75,44 +75,44 @@
         <div class="work-body">
           <span class="work-tag">Python · RAG · FastAPI</span>
           <h3><a href="cases/praxis.html">Praxis: an assistant for Russian law</a></h3>
-          <p>It answers legal questions with references down to the clause of a statute. A separate NLI model checks whether each cited provision supports the claim, and an unsupported citation is flagged rather than hidden.</p>
-          <div class="work-metric"><b>0.92</b><span>recall@5 with the real models on the full Civil Code (4,717 provisions, 18 test questions)</span></div>
+          <p>It answers a legal question and shows which clause of which statute the answer rests on. A second model rechecks every citation, so if a statute does not support the answer, you see it right away.</p>
+          <div class="work-metric"><b>0.92</b><span>share of cases where the right statute is among the top five results (full Civil Code, 18 test questions, with the real models)</span></div>
         </div>
       </article>
       <article class="work">
         <img src="assets/cases/sellerhelper/thumb.jpg" width="800" height="533" alt="" loading="lazy" />
         <div class="work-body">
           <span class="work-tag">Python · scraping · LLM</span>
-          <h3><a href="cases/sellerhelper.html">SellerHelper: niche analysis for Wildberries</a></h3>
-          <p>It tells a seller whether a niche is worth entering. Live Wildberries listings go through thresholds for demand, competition and unit economics, and the pipeline returns Go, Pivot or Kill; the language model only puts the finished numbers into plain words.</p>
-          <div class="work-metric"><b>74%</b><span>of reviews in the “thermo mug” niche go to three brands, hence Pivot</span></div>
+          <h3><a href="cases/sellerhelper.html">SellerHelper: is a Wildberries niche worth entering</a></h3>
+          <p>It collects real product listings, works out demand, competition and profit per sale, and gives one of three answers: go in, change the approach, or stay out. The numbers make the decision; the language model only explains them in plain words.</p>
+          <div class="work-metric"><b>74%</b><span>of reviews in the thermo mug niche go to three brands, so the answer is to change the approach</span></div>
         </div>
       </article>
       <article class="work">
         <img src="assets/cases/mlango/thumb.jpg" width="800" height="533" alt="" loading="lazy" />
         <div class="work-body">
           <span class="work-tag">Python · MLOps</span>
-          <h3><a href="cases/mlango.html">mlango: the Django approach to ML</a></h3>
-          <p>The framework gives an ML project a fixed layout and compares two model versions row by row, so you see which examples the new version fixed and which it broke. McNemar&#x27;s exact test checks whether the difference is real, and in CI any broken rows fail the build.</p>
-          <div class="work-metric"><b>29 / 11</b><span>rows fixed and broken, even though accuracy rose by 3.6 points</span></div>
+          <h3><a href="cases/mlango.html">mlango: is the new model actually better</a></h3>
+          <p>A new model version can score higher overall and still get wrong some cases the old one got right. mlango lists those cases one by one and checks whether the difference is real. If the new version broke something, the automated check stops it.</p>
+          <div class="work-metric"><b>29 / 11</b><span>cases the new version fixed and broke, even though overall accuracy rose by 3.6 points</span></div>
         </div>
       </article>
       <article class="work">
         <img src="assets/cases/decisionrl/thumb.jpg" width="800" height="533" alt="" loading="lazy" />
         <div class="work-body">
           <span class="work-tag">Python · RL · operations research</span>
-          <h3><a href="cases/decisionrl.html">decisionrl and stadion: RL vs. classical methods</a></h3>
-          <p>Learned policies for pricing, inventory, energy and queues are measured against a classical operations research method and the exact optimum. Where the classical method is already optimal, the policy only catches up with it, and the case study shows both outcomes.</p>
-          <div class="work-metric"><b>+13.8%</b><span>profit over the best fixed base-stock policy when demand drifts</span></div>
+          <h3><a href="cases/decisionrl.html">decisionrl and stadion: learning vs. proven methods</a></h3>
+          <p>The program learns on its own to set prices, keep stock in a warehouse, charge a battery and decide which requests to let into a queue. Its results are compared with classical methods and with the best possible solution. Where the classical method is already optimal, learning only catches up with it, and the write-up says so.</p>
+          <div class="work-metric"><b>+13.8%</b><span>profit over the best fixed ordering strategy when demand shifts over time</span></div>
         </div>
       </article>
       <article class="work">
         <img src="assets/cases/veloport/thumb.jpg" width="800" height="533" alt="" loading="lazy" />
         <div class="work-body">
           <span class="work-tag">Python · Django · HTMX</span>
-          <h3><a href="cases/veloport.html">veloport: a bicycle shop on Django</a></h3>
-          <p>An online store with frame sizing by height, filters that update without a page reload, stock by store and YooKassa payments. The shop side gets a dashboard, an admin and a REST API, and one Docker command brings up the site, the database and demo data.</p>
-          <div class="work-metric"><b>68</b><span>pytest tests, CI on every commit</span></div>
+          <h3><a href="cases/veloport.html">veloport: an online bicycle shop</a></h3>
+          <p>It picks a frame size from the buyer&#x27;s height, filters the catalog without reloading the page, shows stock in every store and takes payment through YooKassa. The owner gets a sales dashboard and an admin, and the whole site starts with one command.</p>
+          <div class="work-metric"><b>68</b><span>automated tests check the site on every code change</span></div>
         </div>
       </article>
     </div>
@@ -122,37 +122,37 @@
     <div class="section-head">
       <h2>Open source</h2>
       <a class="more" href="https://github.com/DrobyshevDev">github.com/DrobyshevDev</a>
-      <p>Libraries and a course in the DrobyshevDev organization on GitHub.</p>
+      <p>Libraries and a course I have made publicly available.</p>
     </div>
     <ul class="code-list">
       <li class="code-item">
         <span class="code-name">decisionrl<small>pip install decisionrl</small></span>
-        <p class="code-desc">Reinforcement learning for operational decisions in pricing, inventory, energy, queues and supply chains, with a classical baseline for every environment.</p>
+        <p class="code-desc">A set of reinforcement learning problems: pricing, inventory, energy, queues and supply. Each comes with a classical method to compare against.</p>
         <span class="code-links"><a href="https://github.com/DrobyshevDev/decisionrl">GitHub</a><a href="https://pypi.org/project/decisionrl/">PyPI</a><a href="https://drobyshevdev.github.io/decisionrl/">Docs</a><a href="cases/decisionrl.html">Case study</a></span>
       </li>
       <li class="code-item">
         <span class="code-name">stadion<small>pip install stadion-rl</small></span>
-        <p class="code-desc">A benchmark for agents on operational problems that scores every result against a tuned classical method and the exact optimum, with a confidence interval.</p>
+        <p class="code-desc">A test bench for such programs: it shows how a result compares with the classical method and the best possible solution.</p>
         <span class="code-links"><a href="https://github.com/DrobyshevDev/stadion">GitHub</a><a href="https://pypi.org/project/stadion-rl/">PyPI</a><a href="cases/decisionrl.html">Case study</a></span>
       </li>
       <li class="code-item">
         <span class="code-name">mlango<small>pip install mlango</small></span>
-        <p class="code-desc">A Django-style framework for ML projects, with a project layout, an admin and row-by-row comparison of model versions.</p>
+        <p class="code-desc">A Django-style framework for machine learning projects: a ready layout, an admin and a comparison of model versions on every example.</p>
         <span class="code-links"><a href="https://github.com/DrobyshevDev/mlango">GitHub</a><a href="https://pypi.org/project/mlango/">PyPI</a><a href="https://drobyshevdev.github.io/mlango/">Docs</a><a href="cases/mlango.html">Case study</a></span>
       </li>
       <li class="code-item">
         <span class="code-name">glia<small>pip install glia-agents</small></span>
-        <p class="code-desc">A small library for LLM agents in which every model and tool call can be logged and replayed; the core has no required dependencies.</p>
+        <p class="code-desc">A small library for AI agents that records every step an agent takes, so it can be replayed and examined.</p>
         <span class="code-links"><a href="https://github.com/DrobyshevDev/glia">GitHub</a><a href="https://pypi.org/project/glia-agents/">PyPI</a><a href="https://drobyshevdev.github.io/glia/">Docs</a></span>
       </li>
       <li class="code-item">
         <span class="code-name">praxis</span>
-        <p class="code-desc">A legal assistant for Russian law: hybrid search over the codes, reranking, NLI checks on every citation and a FastAPI service.</p>
+        <p class="code-desc">An assistant for Russian law that finds the relevant statutes and checks every citation in its answer. Runs as a web service.</p>
         <span class="code-links"><a href="https://github.com/DrobyshevDev/praxis">GitHub</a><a href="cases/praxis.html">Case study</a></span>
       </li>
       <li class="code-item">
         <span class="code-name">lemma<small>course</small></span>
-        <p class="code-desc">A free course on ML, DL and RL in Russian: 27 modules, with notebooks checked in CI.</p>
+        <p class="code-desc">A free machine learning course in Russian: 27 modules with hands-on exercises.</p>
         <span class="code-links"><a href="https://github.com/DrobyshevDev/lemma">GitHub</a><a href="https://drobyshevdev.github.io/lemma/">Site</a></span>
       </li>
     </ul>
@@ -162,23 +162,23 @@
     <div class="section-head">
       <h2>Publications</h2>
       <a class="more" href="publications.html">All publications</a>
-      <p>Seventeen open-access papers on Zenodo covering machine learning, geodata, psychology and mental health, each with a DOI.</p>
+      <p>My papers and preprints, 17 in all, are openly available on Zenodo. Topics: machine learning, geodata, psychology and mental health.</p>
     </div>
     <ul class="pub-mini">
       <li>
         <div class="meta">Aug 28, 2026 · Zenodo · doi 10.5281/zenodo.22149238</div>
         <h3 lang="en"><a href="https://zenodo.org/records/22149238">Spatial Target Leakage in Location Intelligence: Quantifying Cross-Validation Bias from Spatial Autocorrelation</a></h3>
-        <p>Why random cross-validation flatters location models: on a synthetic task R² drops from 0.81 to 0.43 once the folds are split by area.</p>
+        <p>Why the usual test overstates the accuracy of map-based models: on synthetic data the accuracy score (R²) drops from 0.81 to 0.43 when the data is split by area instead of at random.</p>
       </li>
       <li>
         <div class="meta">Sep 3, 2026 · Zenodo · doi 10.5281/zenodo.22288202</div>
         <h3 lang="en"><a href="https://zenodo.org/records/22288202">Verifiable Rewards in Language Model Training: A Taxonomy of Verifiability, GRPO Limitations, and Paths to Soft Verification</a></h3>
-        <p>Five levels of how verifiable a language task is, and how reward noise degrades GRPO training.</p>
+        <p>How to check a language model&#x27;s answers during training: five levels, from tasks with an exact answer to tasks that can only be judged roughly, and what breaks when the judgment is wrong.</p>
       </li>
       <li>
         <div class="meta">Nov 7, 2026 · Zenodo · doi 10.5281/zenodo.24043971 · with A. Chertovikov and A. Erokhin</div>
         <h3 lang="en"><a href="https://zenodo.org/records/24043971">The Turning Point in Youth Happiness and Mental Health Across 75 Countries</a></h3>
-        <p>1,129 series from 14 sources show that young people&#x27;s own reports turned around 2022, while records of care and mortality lag behind.</p>
+        <p>1,129 data series from 14 sources: in most series, young people&#x27;s own reports show wellbeing starting to improve around 2022, while records of medical visits and deaths lag behind.</p>
       </li>
     </ul>
   </section>
@@ -209,7 +209,7 @@
       <li class="tl-item">
         <span class="tl-date">2022 — 2024</span>
         <div>
-          <div class="tl-role">Internship</div>
+          <div class="tl-role">Production practice</div>
           <div class="tl-where">MIIGAiK internal information systems</div>
           <p class="tl-text">Built the interface of the student personal account and the core business logic of the university&#x27;s internal systems. Wrote the SQL query that assembles the timetable from several related tables for the university&#x27;s Go services.</p>
         </div>
@@ -247,30 +247,30 @@
     <div class="section-head">
       <h2>Notes</h2>
       <a class="more" href="notes.html">All notes</a>
-      <p>Short pieces on work, time and what they do to the person doing the work.</p>
+      <p>Short pieces about work and what it does to the person doing it.</p>
     </div>
     <div class="notes-mini">
       <article class="note-card">
         <time datetime="2026-08-24">Aug 24, 2026</time>
-        <blockquote>Achievement does not produce meaning. It spends it.</blockquote>
-        <a href="notes/posle-reliza.html">The emptiness after a release</a>
+        <h3><a href="notes/posle-reliza.html">Why you feel empty after a release</a></h3>
+        <p>Why finishing a project can leave you feeling empty, and why that is normal.</p>
       </article>
       <article class="note-card">
         <time datetime="2026-08-18">Aug 18, 2026</time>
-        <blockquote>Knowing the count does not speed you up. It sorts.</blockquote>
-        <a href="notes/ostavsheesya-vremya.html">The time that is left</a>
+        <h3><a href="notes/ostavsheesya-vremya.html">Counting the time left in weeks</a></h3>
+        <p>Count the weekends you have left and it becomes clear you cannot do everything, so you have to choose.</p>
       </article>
       <article class="note-card">
         <time datetime="2026-08-11">Aug 11, 2026</time>
-        <blockquote>Work that runs on views ends where there are none yet.</blockquote>
-        <a href="notes/nikto-ne-smotrit.html">When nobody is looking</a>
+        <h3><a href="notes/nikto-ne-smotrit.html">When nobody sees your work yet</a></h3>
+        <p>How to keep going on a project nobody sees or praises yet.</p>
       </article>
     </div>
   </section>
 
   <section id="contact" class="contact">
     <h2>Contact</h2>
-    <p>I&#x27;m open to data science internship offers and happy to answer questions about the projects and papers. Email is the quickest way to reach me; Telegram works too.</p>
+    <p>Open to job offers and to questions about the projects. Email is the easiest way to reach me; Telegram works too.</p>
     <a class="contact-mail" href="mailto:drobishev.denis@icloud.com">drobishev.denis@icloud.com</a>
     <div class="contact-links">
       <a href="https://t.me/multiheadselfattention">Telegram</a>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>SellerHelper: niche analysis for Wildberries sellers — Denis Drobyshev</title>
-<meta name="description" content="A service that tells a seller whether to enter a niche on Wildberries: Go, Pivot or Kill. Five checks on live listings." />
+<meta name="description" content="SellerHelper helps a Wildberries seller decide whether to enter a niche. It checks demand, competition and profitability on live data from the site and returns a verdict: go in, switch niches or drop it." />
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,40 +34,41 @@
 
   <div class="post-header">
     <h1>SellerHelper: niche analysis for Wildberries sellers</h1>
-    <div class="post-meta">Open-source project &middot; 4 min</div>
+    <div class="post-meta">Open-source project &middot; 5 min</div>
   </div>
 
   <article class="post-content">
-    <p class="case-lead">SellerHelper answers one question: should a seller enter this niche? The verdict is Go, Pivot or Kill. It is computed from live Wildberries listings rather than a language model's guesses, and every stage shows the numbers that made the niche pass or fail.</p>
+    <p class="case-lead">SellerHelper helps a new seller on Wildberries decide whether a product is worth taking on. The service collects current product listings from the site, checks demand, competition and profitability, and returns one of three verdicts: Go (enter the niche), Pivot (try an adjacent niche) or Kill (drop it). Next to the verdict you see the numbers that made the niche pass or fail.</p>
 
     <div class="case-stats">
-      <div class="case-stat"><b>5</b><span>stages: discovery, three gates and a verdict</span></div>
-      <div class="case-stat"><b>74%</b><span>of reviews in the “thermo mug” niche belong to three brands. Hence Pivot</span></div>
-      <div class="case-stat"><b>45</b><span>unit tests, all of them run offline</span></div>
+      <div class="case-stat"><b>5</b><span>stages: niche search, three checks and a final verdict</span></div>
+      <div class="case-stat"><b>74%</b><span>of reviews in the “thermo mug” niche go to three brands, hence the Pivot verdict</span></div>
+      <div class="case-stat"><b>45</b><span>automated tests, all of them run without internet access</span></div>
     </div>
 
 <h2>Problem</h2>
-<p>Beginners fail at picking a product, before ads, listings or shipments even start. Tools for this step fall into two camps. Business plan generators write a smooth twenty-page document with made-up numbers. Analytics services such as MPStats and Moneyplace show a dashboard with a hundred charts and leave the seller to decide whether the numbers are good or bad.</p>
-<p>In SellerHelper the demand, competition and economics stages each have a threshold built in. If a niche fails one, you see exactly where.</p>
+<p>Many beginners go wrong at the very first step, picking the product, before ads, listings or shipments. Tools for this step come in two kinds. Business plan generators produce a polished twenty-page document, but the numbers in it are made up. Analytics services such as MPStats and Moneyplace give accurate data, but as a dashboard with a hundred charts, and the seller has to decide which numbers are good and which are bad.</p>
+<p>SellerHelper writes that judgment down as rules. Demand, competition and economics each have a threshold, and if a niche fails one of them, the service shows exactly where it fell short.</p>
 <h2>Five stages</h2>
 <ol>
-<li>Sub-niche search: sub-niches from listing titles, with prices and reviews for each.</li>
-<li>Demand: reviews of the top listings, the price corridor and the trend across snapshots. It passes when demand is above the threshold and not falling.</li>
-<li>Competition: the top-3 brands' share of reviews, price bands and weak spots by rating. The market must not be saturated.</li>
-<li>Unit economics: commission, logistics, acquiring, cost of goods, ads and tax. Threshold: a margin of 10% or more and a first batch within budget.</li>
-<li>Decision: the stage results are combined into one verdict.</li>
+<li>Niche search. The service picks out narrower niches from listing titles and counts prices and reviews for each.</li>
+<li>Demand. Demand is estimated from reviews: how many the top listings have, what the price range is, and whether the review count grows over time. The stage passes when demand is above the threshold and not falling.</li>
+<li>Competition. What share of reviews goes to the three largest brands, how products spread across price levels, and which popular products have low ratings, a sign that buyers are unhappy with something. The stage passes when the market is not already divided among the leaders.</li>
+<li>Unit economics, meaning the profit on one unit sold. Marketplace commission, logistics, payment processing fees, cost of goods, advertising and tax are subtracted from the price. The stage passes when the margin is at least 10% and the first batch fits the budget.</li>
+<li>Decision. The results of the three checks are combined into one verdict.</li>
 </ol>
-<p>The pipeline makes the call. A language model only retells the finished numbers in plain words, and without an API key a template does it.</p>
+<p>These rules make the call. A language model comes in only at the end and retells the finished numbers in plain words. Without an API key, the same summary is built from a template.</p>
 <h2>Example</h2>
-<p>The “thermo mug” niche with a budget of 100,000 ₽. Demand is there and passes with room to spare. The economics work: a margin of 97 ₽ per unit, which is 15% against a 10% threshold. Competition fails: three brands hold 74% of reviews, so there is no window for a newcomer. The verdict is Pivot. The pipeline advises against fighting the leaders head-on and suggests checking an adjacent niche from the candidate list.</p>
+<p>Take the “thermo mug” niche with a budget of 100,000 ₽. There is demand, and that stage passes with room to spare. The economics work too: each mug leaves 97 ₽, a 15% margin against a 10% threshold. Competition is where the niche fails: three brands collect 74% of all reviews, and a newcomer would struggle to get a foothold. The verdict is Pivot. The service advises against taking on the leaders directly and suggests checking one of the adjacent niches it found in the first stage.</p>
 <h2>Data collection</h2>
-<p>Wildberries' open JSON endpoints throttle by IP: the first request goes through, then comes HTTP 429 and a temporary ban. So there are two collectors. The first opens the search page in Chrome via Selenium and scrolls until the listings load, because the rendered page is not subject to that limit. The second is an async httpx client that calls the API with randomized exponential backoff, pauses and proxies.</p>
-<p>CSS module class names on Wildberries change with every deploy, so selectors hook onto stable substrings such as <code>article.product-card</code>. Every crawl writes a snapshot with a shared timestamp: SQLite by default, PostgreSQL if needed. The demand trend is the difference in review counts between snapshots. Past snapshots cannot be recovered after the fact, so collection runs on a schedule via cron or Windows Task Scheduler.</p>
+<p>Getting the data is the hardest part of the project. Wildberries has open addresses that return product data as JSON, but they limit the number of requests from one IP address. The first request goes through, then the site answers with HTTP 429 (“too many requests”) and blocks the address for a while.</p>
+<p>So the project has two collectors. The first uses Selenium, a tool that controls a browser from a program, to open the regular search page in Chrome and scroll it until all the listings load. The regular page is not subject to that limit. The second collector calls the JSON addresses directly: it pauses between requests, waits longer after each refusal and can work through a proxy.</p>
+<p>The internal names of page elements on Wildberries change with every site update. That is why the collector finds listings by the part of the name that stays the same, such as <code>article.product-card</code>. Each crawl is saved as a snapshot of the search results with a timestamp: in SQLite by default, in PostgreSQL if you prefer. The service tells whether demand is growing or falling from the difference in review counts between snapshots. A snapshot cannot be taken after the fact, so collection runs on a schedule via cron or Windows Task Scheduler.</p>
 <h2>Decisions and tests</h2>
-<p>I measure concentration by brand, because search listings carry the brand but not the seller. Thresholds live in the code as commented constants, so they can be tuned for a category without retraining anything. Commissions are parameters with defaults, and a supplier's real terms plug in without touching the model.</p>
-<p>All 45 unit tests run without network access: price parsing, snapshot storage, trend classification, sub-niche search and every condition of every threshold. CI runs ruff and pytest on every push. The project starts with <code>docker compose up --build</code> and needs no setup.</p>
+<p>I measure market concentration by brand, because search listings show the brand but not the seller. The thresholds are written in the code with comments, and you can adjust them by hand for your category. Commissions are parameters with default values, so a supplier's real terms can be plugged in without rewriting the calculation.</p>
+<p>All 45 automated tests run without internet access. They cover price parsing, snapshot storage, trend detection, niche search and every condition of every check. Each time code is pushed to GitHub, the style check (ruff) and the tests (pytest) run automatically. The project starts with <code>docker compose up --build</code> and needs no extra setup.</p>
 <h2>Limitations</h2>
-<p>The trend needs at least two snapshots taken some time apart; otherwise the demand stage looks only at the level. Default commissions are averaged across categories: a first estimate, not an accounting calculation.</p>
+<p>To tell whether demand is growing or falling, the service needs at least two snapshots taken at different times. With only one snapshot, the demand stage looks at the current level alone. Default commissions are averaged across all categories, so the profit estimate is a first approximation and does not replace an accountant's calculation. The service does not collect review texts yet, so it judges competitors' weak spots by rating only.</p>
 <p>Stack: Python, FastAPI, Selenium, httpx, SQLAlchemy, Docker.</p>
 
     <h2>Slides</h2>

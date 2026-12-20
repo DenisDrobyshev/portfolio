@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>veloport: a bicycle shop on Django — Denis Drobyshev</title>
-<meta name="description" content="A Django bicycle shop: fitting by height, filters without page reloads, stock by store and payments via YooKassa." />
+<meta name="description" content="An online bicycle shop built with Django: bike fitting by height, catalog filters without page reloads, stock by store and payment through YooKassa." />
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -38,27 +38,27 @@
   </div>
 
   <article class="post-content">
-    <p class="case-lead">A bicycle shop with fitting by height, filters without page reloads, stock by store and payments via YooKassa. One command brings up the site, the database, migrations and demo data in Docker.</p>
+    <p class="case-lead">veloport is an online bicycle shop I built with Django. A customer can find a bike that fits their height, filter the catalog without reloading the page, check which stores have it in stock and pay for the order through YooKassa. The whole project, including the database and demo products, starts in Docker with one command.</p>
 
     <div class="case-stats">
-      <div class="case-stat"><b>68</b><span>pytest tests, CI on every commit</span></div>
+      <div class="case-stat"><b>68</b><span>pytest tests that run on every code change</span></div>
       <div class="case-stat"><b>3</b><span>questions in the fit finder: height, riding style and budget</span></div>
-      <div class="case-stat"><b>1 command</b><span>brings up the site, database, migrations and demo data in Docker</span></div>
+      <div class="case-stat"><b>1 command</b><span>starts the site and the database, creates the tables and loads demo data</span></div>
     </div>
 
-<h2>For buyers</h2>
-<p>The catalog filters with HTMX: wheels, frame, brakes, suspension and size. The list updates without a page reload. The product page has specs, stock by store, reviews with pros and cons, and questions about the product.</p>
-<p>The fit finder asks three questions: height, riding style and budget. It returns matching models and a recommended frame size. The comparison view highlights the rows where models differ, so the difference is visible at once.</p>
-<p>Services surround the purchase: free online reservation in a store, booking at the bike workshop with service prices, and a trade-in request for an old bike. Checkout covers delivery, promo codes, bonuses and payment via YooKassa.</p>
+<h2>For customers</h2>
+<p>The catalog can be filtered by wheels, frame, brakes, suspension and frame size for the rider's height. The list updates right away, without a page reload, using the HTMX library. The product page has specs, stock by store, reviews with pros and cons, and customer questions.</p>
+<p>The fit finder asks three questions: height, riding style and budget. It then suggests suitable models and a frame size. When you compare models, the rows where they differ are highlighted, so the difference is visible at once.</p>
+<p>Besides buying, the site offers services: free in-store reservation, booking at the bike workshop with prices for each job, and a trade-in request, where an old bike counts toward a new one. At checkout you can choose delivery, apply a promo code and bonus points and pay through YooKassa.</p>
 <h2>For the shop</h2>
-<p>The dashboard shows revenue, orders for the week, statuses, top sellers and products running low in stock. The admin is built on Jazzmin: photo previews, coloured statuses, filters by brand and category.</p>
+<p>The shop owner gets a dashboard with revenue, orders per day over the last week, the number of orders in each status, best sellers and products running low in stock. The admin uses Jazzmin, a theme for the standard Django admin. It has photo previews, color-coded statuses and filters by brand and category.</p>
 <ul>
-<li>REST API on DRF: catalog and orders for a mobile app or integrations.</li>
-<li>Emails about orders, restocks and workshop bookings.</li>
-<li>SEO: sitemap.xml, robots.txt, OpenGraph.</li>
+<li>A REST API on Django REST Framework that makes the catalog and orders available to other programs, such as a mobile app.</li>
+<li>Emails to customers about orders, restocks and workshop bookings.</li>
+<li>Settings for search engines and social networks: sitemap.xml, robots.txt and OpenGraph, which controls link previews in messengers.</li>
 </ul>
 <h2>How it is built</h2>
-<p>Django, HTMX and Tailwind on PostgreSQL. In Docker the app runs under gunicorn, and one command brings up the site, database, migrations and demo data. All 68 pytest tests run in GitHub Actions on every commit.</p>
+<p>The site is written in Django, the interface uses HTMX and Tailwind, and the data is stored in PostgreSQL. In Docker the app runs under the gunicorn server, and one command starts the site and the database, creates the tables and loads demo data. All 68 pytest tests run in GitHub Actions on every commit.</p>
 <p>Stack: Python, Django, HTMX, Tailwind, DRF, PostgreSQL, Docker.</p>
 
     <h2>Slides</h2>

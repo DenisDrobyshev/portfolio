@@ -4,18 +4,39 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Резюме — Денис Дробышев</title>
-<meta name="description" content="Резюме: Денис Дробышев, стажёр по Data Science и машинному обучению. Python, scikit-learn, PyTorch, SQL." />
+<meta name="description" content="Резюме Дениса Дробышева, Python-разработчика: машинное обучение и анализ данных. Python, scikit-learn, PyTorch, SQL, FastAPI, Django." />
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-<link rel="stylesheet" href="assets/styles.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles-mt.css" />
 </head>
-<body>
-<div class="wrap">
+<body id="top" class="cv-page">
 
-  <span class="lang"><a href="resume-en.html">English</a></span>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="ru.html">Денис Дробышев</a>
+    <nav class="site-nav" aria-label="Разделы">
+      <a href="ru.html#cases">Кейсы</a>
+      <a href="ru.html#code">Код</a>
+      <a href="publications-ru.html">Публикации</a>
+      <a href="notes-ru.html">Заметки</a>
+      <a href="photos-ru.html">Фото</a>
+      <a class="active" aria-current="page" href="resume.html">Резюме</a>
+      <a class="lang-switch" href="resume-en.html" hreflang="en" lang="en">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main class="site-main">
+<div class="container cv">
+
 
   <div class="cv-head">
+    <img class="cv-photo" src="assets/portrait.jpg" width="560" height="700" alt="Денис Дробышев" />
+    <div class="cv-head-text">
     <h1>Дробышев Денис Олегович</h1>
-    <div class="role">Стажёр по Data Science и машинному обучению</div>
+    <div class="role">Python-разработчик: машинное обучение и анализ данных</div>
     <div class="links">
       <a href="mailto:drobishev.denis@icloud.com">drobishev.denis@icloud.com</a><span class="sep">·</span>
       <a href="https://t.me/multiheadselfattention">Telegram</a><span class="sep">·</span>
@@ -23,13 +44,16 @@
       <a href="https://github.com/DrobyshevDev">DrobyshevDev</a><span class="sep">·</span>
       <span class="rest">Москва</span>
     </div>
+    </div>
+    <button class="btn cv-print" type="button" onclick="window.print()">Сохранить в PDF</button>
   </div>
 
   <h2>О себе</h2>
   <p class="rest">
-    Занимаюсь машинным обучением и анализом данных на Python. В 2026 году окончил бакалавриат МИИГАиК
-    по прикладной информатике, параллельно с учёбой прошёл переподготовку «Специалист по большим данным».
-    Свои проекты выкладываю на GitHub, четыре библиотеки опубликованы на PyPI. Ищу стажировку в Data Science.
+    Пишу на Python модели машинного обучения и анализ данных и довожу их до работающих сервисов на FastAPI
+    и Django. В 2026 году окончил бакалавриат МИИГАиК по прикладной информатике и продолжаю учёбу там же
+    в магистратуре. Во время бакалавриата прошёл переподготовку «Специалист по большим данным». Проекты
+    выкладываю на GitHub, четыре библиотеки опубликованы на PyPI. Открыт к предложениям о работе.
   </p>
 
   <h2>Навыки</h2>
@@ -70,7 +94,7 @@
     <div class="top">
       <span class="what"><a href="https://github.com/DrobyshevDev/praxis">praxis</a></span>
     </div>
-    <div class="where">Юридический ассистент по законодательству РФ с проверкой цитат</div>
+    <div class="where">Помощник по российским законам с проверкой цитат</div>
     <ul>
       <li>Разработал гибридный поиск по шести кодексам (BM25 и векторный поиск на BGE-M3) с переранжированием и проверкой каждой цитаты NLI-моделью.</li>
       <li>На Гражданском кодексе (4717 норм) получил recall@5 = 0,92 и MRR = 0,94 на контрольном наборе из 18 вопросов. Сервис реализован на FastAPI.</li>
@@ -173,7 +197,7 @@
   <h2>Достижения</h2>
   <ul class="rest" style="padding-left:1.05rem">
     <li>Автор открытого курса <a href="https://github.com/DrobyshevDev/lemma">lemma</a> по ML, DL и RL из 27 модулей.</li>
-    <li>Исправления приняты в библиотеки <a href="https://github.com/Farama-Foundation/Gymnasium/pull/1669">Gymnasium</a> и <a href="https://github.com/Farama-Foundation/Shimmy/pull/157">Shimmy</a> (Farama Foundation).</li>
+    <li>15 исправлений приняты в 9 библиотек Farama Foundation для обучения с подкреплением, в том числе в <a href="https://github.com/Farama-Foundation/Gymnasium/pull/1669">Gymnasium</a> и <a href="https://github.com/Farama-Foundation/Shimmy/pull/157">Shimmy</a>.</li>
   </ul>
 
   <h2>Дополнительно</h2>
@@ -181,8 +205,21 @@
     <li>Увлекаюсь велопутешествиями и рыбалкой, читаю книги.</li>
   </ul>
 
-  <p class="backlink" style="margin-top:2.5rem"><a href="ru.html">← на главную</a></p>
 
 </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>&copy; 2026 Денис Дробышев</span>
+    <span class="footer-links">
+      <a href="mailto:drobishev.denis@icloud.com">Почта</a>
+      <a href="https://t.me/multiheadselfattention">Telegram</a>
+      <a href="https://github.com/DenisDrobyshev">GitHub</a>
+      <a href="https://career.habr.com/denisdrobyshev">Хабр Карьера</a>
+      <a href="#top">Наверх</a>
+    </span>
+  </div>
+</footer>
 </body>
 </html>

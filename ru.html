@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Денис Дробышев — машинное обучение и бэкенд на Python</title>
-<meta name="description" content="Денис Дробышев: машинное обучение, анализ данных и бэкенд на Python. Кейсы, открытые библиотеки, препринты на Zenodo." />
+<title>Денис Дробышев — Python-разработчик, машинное обучение и анализ данных</title>
+<meta name="description" content="Денис Дробышев, Python-разработчик: машинное обучение и анализ данных. Проекты с открытым кодом, библиотеки и статьи." />
 <meta name="author" content="Денис Дробышев" />
 <meta property="og:type" content="profile" />
 <meta property="og:url" content="https://denisdrobyshev.github.io/portfolio/ru.html" />
-<meta property="og:title" content="Денис Дробышев — машинное обучение и бэкенд на Python" />
-<meta property="og:description" content="Денис Дробышев: машинное обучение, анализ данных и бэкенд на Python. Кейсы, открытые библиотеки, препринты на Zenodo." />
+<meta property="og:title" content="Денис Дробышев — Python-разработчик, машинное обучение и анализ данных" />
+<meta property="og:description" content="Денис Дробышев, Python-разработчик: машинное обучение и анализ данных. Проекты с открытым кодом, библиотеки и статьи." />
 <meta property="og:image" content="https://denisdrobyshev.github.io/portfolio/assets/og.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#0b0d11" />
@@ -45,9 +45,9 @@
   <section class="hero" aria-labelledby="name">
     <div>
       <h1 id="name" class="hero-name">Денис Дробышев</h1>
-      <p class="hero-position">Машинное обучение, анализ данных и бэкенд на Python</p>
-      <p class="hero-lead">Занимаюсь машинным обучением и анализом данных на Python, а модели довожу до работающего сервиса на FastAPI или Django. Из сделанного: юридический ассистент, в котором NLI-модель проверяет каждую цитату по тексту закона, библиотека обучения с подкреплением для задач ценообразования и запасов, сегментация аэро- и космоснимков. Код лежит на GitHub, четыре библиотеки опубликованы на PyPI.</p>
-      <p class="hero-now">Сейчас учусь в магистратуре МИИГАиК по прикладной информатике и ищу стажировку в Data Science.</p>
+      <p class="hero-position">Python-разработчик: машинное обучение и анализ данных</p>
+      <p class="hero-lead">Я пишу программы, которые учатся на данных, и довожу их до готовых сервисов, которыми можно пользоваться. Например, сделал помощника по российским законам: он отвечает на вопрос и сам проверяет, что каждая статья, на которую он ссылается, действительно подтверждает ответ. Код открыт на GitHub, четыре мои библиотеки можно установить из PyPI.</p>
+      <p class="hero-now">Учусь в магистратуре МИИГАиК и открыт к предложениям о работе.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#cases">Кейсы <span class="arrow" aria-hidden="true">&darr;</span></a>
         <a class="btn" href="resume.html">Резюме</a>
@@ -59,60 +59,60 @@
 
   <section class="facts" aria-label="Коротко в цифрах">
     <div class="fact"><b>4</b><span>библиотеки на PyPI</span></div>
-    <div class="fact"><b>17</b><span>работ с DOI на Zenodo</span></div>
-    <div class="fact"><b>15</b><span>правок принято в Farama Foundation</span></div>
-    <div class="fact"><b>27</b><span>модулей в открытом курсе lemma</span></div>
+    <div class="fact"><b>17</b><span>статей и препринтов на Zenodo</span></div>
+    <div class="fact"><b>15</b><span>исправлений принято в библиотеки Farama Foundation</span></div>
+    <div class="fact"><b>27</b><span>модулей в бесплатном курсе lemma</span></div>
   </section>
 
   <section id="cases" class="home-section">
     <div class="section-head">
       <h2>Кейсы</h2>
-      <p>Разборы открытых проектов: задача, устройство, цифры и ограничения.</p>
+      <p>Пять проектов: какую задачу решает каждый, как он устроен и что получилось.</p>
     </div>
     <div class="work-grid">
       <article class="work work-feature">
         <img src="assets/cases/praxis/thumb.jpg" width="800" height="533" alt="" loading="eager" />
         <div class="work-body">
           <span class="work-tag">Python · RAG · FastAPI</span>
-          <h3><a href="cases/praxis-ru.html">Praxis: ассистент по праву РФ</a></h3>
-          <p>Отвечает на вопросы по законодательству со ссылками на конкретные пункты статей. Отдельная NLI-модель проверяет, подтверждает ли норма сказанное в ответе, и неподтверждённую ссылку помечает, а не прячет.</p>
-          <div class="work-metric"><b>0,92</b><span>recall@5 с настоящими моделями на полном Гражданском кодексе (4 717 норм, 18 контрольных вопросов)</span></div>
+          <h3><a href="cases/praxis-ru.html">Praxis: помощник по российским законам</a></h3>
+          <p>Отвечает на юридический вопрос и указывает, на какой пункт какой статьи опирается. Вторая модель перепроверяет каждую ссылку, и если статья не подтверждает ответ, это сразу видно.</p>
+          <div class="work-metric"><b>0,92</b><span>доля случаев, когда нужная статья попадает в первые пять найденных (весь Гражданский кодекс, 18 проверочных вопросов, с настоящими моделями)</span></div>
         </div>
       </article>
       <article class="work">
         <img src="assets/cases/sellerhelper/thumb.jpg" width="800" height="533" alt="" loading="lazy" />
         <div class="work-body">
           <span class="work-tag">Python · парсинг · LLM</span>
-          <h3><a href="cases/sellerhelper-ru.html">SellerHelper: анализ ниш на Wildberries</a></h3>
-          <p>Отвечает, стоит ли заходить в нишу: собирает живые карточки Wildberries, прогоняет их через пороги спроса, конкуренции и юнит-экономики и выносит вердикт Go, Pivot или Kill. Языковая модель только пересказывает готовые цифры, решение принимает конвейер.</p>
-          <div class="work-metric"><b>74%</b><span>отзывов в нише «термокружка» у трёх брендов, отсюда вердикт Pivot</span></div>
+          <h3><a href="cases/sellerhelper-ru.html">SellerHelper: стоит ли заходить в нишу на Wildberries</a></h3>
+          <p>Собирает настоящие карточки товаров, считает спрос, конкуренцию и прибыль с каждой продажи и даёт один из трёх ответов: заходить, менять подход или не заходить. Решение принимают расчёты, а нейросеть только объясняет их простыми словами.</p>
+          <div class="work-metric"><b>74%</b><span>отзывов в нише термокружек приходится на три бренда, поэтому ответ: менять подход</span></div>
         </div>
       </article>
       <article class="work">
         <img src="assets/cases/mlango/thumb.jpg" width="800" height="533" alt="" loading="lazy" />
         <div class="work-body">
           <span class="work-tag">Python · MLOps</span>
-          <h3><a href="cases/mlango-ru.html">mlango: подход Django для ML</a></h3>
-          <p>Фреймворк даёт ML-проекту единую структуру и сравнивает две версии модели построчно: видно, какие примеры новая версия исправила, а какие сломала. Значимость разницы проверяет точный тест Макнемара, а в CI сломанные строки останавливают проверку.</p>
-          <div class="work-metric"><b>29 / 11</b><span>строк исправлено и сломано, хотя accuracy выросла на 3,6 пункта</span></div>
+          <h3><a href="cases/mlango-ru.html">mlango: стала ли новая модель лучше</a></h3>
+          <p>У новой версии модели общий процент верных ответов может вырасти, а часть случаев, которые раньше решались правильно, сломаться. mlango показывает такие случаи по одному и считает, не случайна ли разница. Если новая версия что-то сломала, автоматическая проверка её не пропустит.</p>
+          <div class="work-metric"><b>29 / 11</b><span>случаев новая версия исправила и сломала, хотя точность в целом выросла на 3,6 пункта</span></div>
         </div>
       </article>
       <article class="work">
         <img src="assets/cases/decisionrl/thumb.jpg" width="800" height="533" alt="" loading="lazy" />
         <div class="work-body">
           <span class="work-tag">Python · RL · исследование операций</span>
-          <h3><a href="cases/decisionrl-ru.html">decisionrl и stadion: RL против классики</a></h3>
-          <p>Обученные политики для цен, запасов, энергии и очередей сравниваются с классическим методом исследования операций и с точным оптимумом. Где классика уже оптимальна, политика её только догоняет, и кейс показывает оба исхода.</p>
-          <div class="work-metric"><b>+13,8%</b><span>прибыли против лучшего фиксированного base-stock, когда спрос дрейфует</span></div>
+          <h3><a href="cases/decisionrl-ru.html">decisionrl и stadion: обучение против проверенных методов</a></h3>
+          <p>Программа сама учится назначать цены, держать запас на складе, заряжать батарею и решать, какие заявки принять в очередь. Её результат сравнивается с классическими методами и с лучшим возможным решением. Там, где классический метод уже оптимален, обучение её только догоняет, и это показано честно.</p>
+          <div class="work-metric"><b>+13,8%</b><span>прибыли по сравнению с лучшей постоянной стратегией закупок, когда спрос со временем меняется</span></div>
         </div>
       </article>
       <article class="work">
         <img src="assets/cases/veloport/thumb.jpg" width="800" height="533" alt="" loading="lazy" />
         <div class="work-body">
           <span class="work-tag">Python · Django · HTMX</span>
-          <h3><a href="cases/veloport-ru.html">veloport: магазин велосипедов на Django</a></h3>
-          <p>Интернет-магазин с подбором рамы по росту, фильтрами без перезагрузки страницы, наличием по магазинам и оплатой через ЮKassa. Для магазина есть дашборд, админка и REST API, а сайт с базой и демо-данными поднимается в Docker одной командой.</p>
-          <div class="work-metric"><b>68</b><span>автотестов на pytest, CI на каждый коммит</span></div>
+          <h3><a href="cases/veloport-ru.html">veloport: интернет-магазин велосипедов</a></h3>
+          <p>Подбирает размер рамы по росту покупателя, фильтрует каталог без перезагрузки страницы, показывает наличие в каждом магазине и принимает оплату через ЮKassa. У владельца есть панель с продажами и админка, а весь сайт запускается одной командой.</p>
+          <div class="work-metric"><b>68</b><span>автоматических тестов проверяют сайт при каждом изменении кода</span></div>
         </div>
       </article>
     </div>
@@ -122,37 +122,37 @@
     <div class="section-head">
       <h2>Открытый код</h2>
       <a class="more" href="https://github.com/DrobyshevDev">github.com/DrobyshevDev</a>
-      <p>Библиотеки и курс в организации DrobyshevDev на GitHub.</p>
+      <p>Библиотеки и курс, которые я выложил в открытый доступ.</p>
     </div>
     <ul class="code-list">
       <li class="code-item">
         <span class="code-name">decisionrl<small>pip install decisionrl</small></span>
-        <p class="code-desc">Обучение с подкреплением для операционных задач: цены, запасы, энергия, очереди и цепочки поставок, у каждой среды свой классический метод для сравнения.</p>
+        <p class="code-desc">Набор задач для обучения с подкреплением: цены, запасы, энергия, очереди и поставки. К каждой задаче приложен классический метод, чтобы было с чем сравнить.</p>
         <span class="code-links"><a href="https://github.com/DrobyshevDev/decisionrl">GitHub</a><a href="https://pypi.org/project/decisionrl/">PyPI</a><a href="https://drobyshevdev.github.io/decisionrl/">Документация</a><a href="cases/decisionrl-ru.html">Разбор</a></span>
       </li>
       <li class="code-item">
         <span class="code-name">stadion<small>pip install stadion-rl</small></span>
-        <p class="code-desc">Полигон для агентов в операционных задачах: результат сравнивается с настроенным классическим методом и точным оптимумом, с доверительным интервалом.</p>
+        <p class="code-desc">Стенд для проверки таких программ: показывает, насколько результат лучше или хуже классического метода и идеального решения.</p>
         <span class="code-links"><a href="https://github.com/DrobyshevDev/stadion">GitHub</a><a href="https://pypi.org/project/stadion-rl/">PyPI</a><a href="cases/decisionrl-ru.html">Разбор</a></span>
       </li>
       <li class="code-item">
         <span class="code-name">mlango<small>pip install mlango</small></span>
-        <p class="code-desc">Фреймворк для ML-проектов по образцу Django: структура проекта, админка и построчное сравнение версий модели.</p>
+        <p class="code-desc">Каркас для проектов с машинным обучением в духе Django: готовая структура, админка и сравнение версий модели на каждом примере.</p>
         <span class="code-links"><a href="https://github.com/DrobyshevDev/mlango">GitHub</a><a href="https://pypi.org/project/mlango/">PyPI</a><a href="https://drobyshevdev.github.io/mlango/">Документация</a><a href="cases/mlango-ru.html">Разбор</a></span>
       </li>
       <li class="code-item">
         <span class="code-name">glia<small>pip install glia-agents</small></span>
-        <p class="code-desc">Небольшая библиотека для LLM-агентов: каждый вызов модели и инструмента можно записать и воспроизвести, у ядра нет обязательных зависимостей.</p>
+        <p class="code-desc">Небольшая библиотека для ИИ-агентов: записывает каждый шаг агента, чтобы его можно было повторить и разобрать.</p>
         <span class="code-links"><a href="https://github.com/DrobyshevDev/glia">GitHub</a><a href="https://pypi.org/project/glia-agents/">PyPI</a><a href="https://drobyshevdev.github.io/glia/">Документация</a></span>
       </li>
       <li class="code-item">
         <span class="code-name">praxis</span>
-        <p class="code-desc">Юридический ассистент по праву РФ: гибридный поиск по кодексам, переранжирование и NLI-проверка каждой цитаты, API на FastAPI.</p>
+        <p class="code-desc">Помощник по российским законам: находит нужные статьи и проверяет каждую ссылку в ответе. Работает как веб-сервис.</p>
         <span class="code-links"><a href="https://github.com/DrobyshevDev/praxis">GitHub</a><a href="cases/praxis-ru.html">Разбор</a></span>
       </li>
       <li class="code-item">
         <span class="code-name">lemma<small>курс</small></span>
-        <p class="code-desc">Бесплатный курс по ML, DL и RL на русском: 27 модулей, ноутбуки проверяются в CI.</p>
+        <p class="code-desc">Бесплатный курс по машинному обучению на русском: 27 модулей с практическими заданиями.</p>
         <span class="code-links"><a href="https://github.com/DrobyshevDev/lemma">GitHub</a><a href="https://drobyshevdev.github.io/lemma/">Сайт</a></span>
       </li>
     </ul>
@@ -162,23 +162,23 @@
     <div class="section-head">
       <h2>Публикации</h2>
       <a class="more" href="publications-ru.html">Все публикации</a>
-      <p>Семнадцать работ в открытом доступе на Zenodo: о машинном обучении, геоданных, психологии и психическом здоровье. У каждой есть DOI.</p>
+      <p>Мои статьи и препринты в открытом доступе на Zenodo, всего 17. Темы: машинное обучение, геоданные, психология и психическое здоровье.</p>
     </div>
     <ul class="pub-mini">
       <li>
         <div class="meta">28 авг 2026 · Zenodo · doi 10.5281/zenodo.22149238</div>
         <h3 lang="en"><a href="https://zenodo.org/records/22149238">Spatial Target Leakage in Location Intelligence: Quantifying Cross-Validation Bias from Spatial Autocorrelation</a></h3>
-        <p>Почему случайная кросс-валидация завышает качество геомоделей: на синтетической задаче R² падает с 0,81 до 0,43, когда данные делят на блоки по территории.</p>
+        <p>Почему обычная проверка завышает точность моделей, которые работают с картами: на искусственно созданных данных показатель точности (R²) падает с 0,81 до 0,43, если делить данные по районам, а не случайно.</p>
       </li>
       <li>
         <div class="meta">3 сен 2026 · Zenodo · doi 10.5281/zenodo.22288202</div>
         <h3 lang="en"><a href="https://zenodo.org/records/22288202">Verifiable Rewards in Language Model Training: A Taxonomy of Verifiability, GRPO Limitations, and Paths to Soft Verification</a></h3>
-        <p>Пять уровней проверяемости задач для языковых моделей и то, как шум в награде портит обучение методом GRPO.</p>
+        <p>Как проверять ответы языковой модели во время обучения: пять уровней, от задач с точным ответом до задач, где правильность можно оценить только примерно, и что ломается, когда оценка ошибается.</p>
       </li>
       <li>
         <div class="meta">7 ноя 2026 · Zenodo · doi 10.5281/zenodo.24043971 · с А. Чертовиковым и А. Ерохиным</div>
         <h3 lang="en"><a href="https://zenodo.org/records/24043971">The Turning Point in Youth Happiness and Mental Health Across 75 Countries</a></h3>
-        <p>1 129 рядов данных из 14 источников: в ответах самих молодых людей спад благополучия развернулся около 2022 года, а статистика обращений за помощью и смертности отстаёт.</p>
+        <p>1 129 рядов данных из 14 источников: по ответам самих молодых людей самочувствие в большинстве рядов начало улучшаться около 2022 года, а статистика обращений к врачам и смертности отстаёт.</p>
       </li>
     </ul>
   </section>
@@ -247,30 +247,30 @@
     <div class="section-head">
       <h2>Заметки</h2>
       <a class="more" href="notes-ru.html">Все заметки</a>
-      <p>Короткие тексты о работе, времени и о том, что с человеком происходит рядом с ними.</p>
+      <p>Короткие тексты о работе и о том, как она сказывается на человеке.</p>
     </div>
     <div class="notes-mini">
       <article class="note-card">
         <time datetime="2026-08-24">24 авг 2026</time>
-        <blockquote>Достижение не производит смысл, оно его расходует.</blockquote>
-        <a href="notes/posle-reliza-ru.html">Пустота после релиза</a>
+        <h3><a href="notes/posle-reliza-ru.html">Почему после релиза бывает пусто</a></h3>
+        <p>Почему после законченного проекта бывает пусто и почему это нормально.</p>
       </article>
       <article class="note-card">
         <time datetime="2026-08-18">18 авг 2026</time>
-        <blockquote>Осознание конечности не ускоряет. Оно сортирует.</blockquote>
-        <a href="notes/ostavsheesya-vremya-ru.html">Оставшееся время</a>
+        <h3><a href="notes/ostavsheesya-vremya-ru.html">Если посчитать оставшееся время в неделях</a></h3>
+        <p>Если посчитать оставшиеся выходные, становится ясно, что успеть всё нельзя и приходится выбирать.</p>
       </article>
       <article class="note-card">
         <time datetime="2026-08-11">11 авг 2026</time>
-        <blockquote>Работа, которая держится на просмотрах, кончается там, где их ещё нет.</blockquote>
-        <a href="notes/nikto-ne-smotrit-ru.html">Когда никто не смотрит</a>
+        <h3><a href="notes/nikto-ne-smotrit-ru.html">Когда твою работу пока никто не видит</a></h3>
+        <p>Как продолжать проект, который пока никто не видит и не хвалит.</p>
       </article>
     </div>
   </section>
 
   <section id="contact" class="contact">
     <h2>Контакты</h2>
-    <p>Открыт к предложениям стажировки в Data Science и к вопросам о проектах и препринтах, буду рад ответить. Удобнее всего на почту, также можно в Telegram.</p>
+    <p>Открыт к предложениям о работе и к вопросам о проектах. Удобнее всего писать на почту, можно и в Telegram.</p>
     <a class="contact-mail" href="mailto:drobishev.denis@icloud.com">drobishev.denis@icloud.com</a>
     <div class="contact-links">
       <a href="https://t.me/multiheadselfattention">Telegram</a>
