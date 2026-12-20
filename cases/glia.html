@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>glia: an LLM agent library where every step is visible — Denis Drobyshev</title>
+<meta name="description" content="glia records every model and tool call an LLM agent makes. A run can be saved and replayed without a network connection, and a risky action can wait for a human to approve it." />
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/styles-mt.css" />
+</head>
+<body id="top">
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html">Denis Drobyshev</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a class="active" aria-current="page" href="../index.html#cases">Case studies</a>
+      <a href="../index.html#code">Code</a>
+      <a href="../publications.html">Publications</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../photos.html">Photos</a>
+      <a href="../resume-en.html">CV</a>
+      <a class="lang-switch" href="glia-ru.html" hreflang="ru" lang="ru">RU</a>
+    </nav>
+  </div>
+</header>
+
+<main class="site-main container">
+
+  <a class="back-link" href="../index.html#cases">&larr; All case studies</a>
+
+  <div class="post-header">
+    <h1>glia: an LLM agent library where every step is visible</h1>
+    <div class="post-meta">Open-source project &middot; 4 min</div>
+  </div>
+
+  <article class="post-content">
+    <p class="case-lead">glia is a Python library for LLM agents: programs in which a language model decides which tool to call, for example a database search or deleting a record. glia records every such call as an event. You can see why the agent took a given step, and you can save a whole run and replay it later without a network connection.</p>
+
+    <div class="case-stats">
+      <div class="case-stat"><b>0</b><span>required dependencies in the core: pip install glia-agents installs nothing else</span></div>
+      <div class="case-stat"><b>167</b><span>tests, all of them run without a network connection or model keys</span></div>
+      <div class="case-stat"><b>9</b><span>examples in the repository run without a key or internet access</span></div>
+    </div>
+
+<h2>Problem</h2>
+<p>An agent called the wrong tool, and you need to find out why. A framework usually hides the agent loop: you see the final answer, but not which tool the model picked, with which arguments, and what it got back.</p>
+<p>The second difficulty: a live model cannot be repeated. The answer changes from run to run, and a test against the real API is slow and costs money. So an agent bug is hard to reproduce and even harder to pin down with a test.</p>
+<h2>How it works</h2>
+<p>In glia the agent loop sits in one file, and you can read all of it. Every action in the loop produces an event: a request to the model, a tool call, its result, a change of state. The events are available in <code>agent.run_events()</code> and in the log of the desktop shell.</p>
+<p>A tool in glia is a plain Python function with the <code>@tool</code> decorator. The library builds the tool description for the model from the type annotations, so there is no schema to write by hand. If the model asks for several tools at once, they run in parallel.</p>
+<p>A risky action can wait for a human to approve it. In example 07 from the repository the model asks for a search and for deleting all data at the same time. The search goes through, the deletion is stopped by the rule <code>approval=deny("delete_all")</code>, and the agent answers that it left the data alone. The model in this example is scripted, not live, so the example runs without a network connection and gives the same result every time.</p>
+<p>An agent run is saved as a JSON file. You can load it and continue from the same point. Model responses can also be recorded and replayed: the test then repeats a real conversation with the model, but runs offline and costs nothing.</p>
+<p>The library also has streaming, structured output as a dataclass or a Pydantic model, subagents (any agent can be handed to another agent as a tool), compaction of a long context, input and output checks (guardrails), tools over MCP, and export of events to OpenTelemetry.</p>
+<h2>Models</h2>
+<p>glia works with Claude, with OpenAI models, and with local models through Ollama, such as Qwen and DeepSeek. For tests there is an offline provider, EchoLLM, whose answers are set in advance. The model interface is about 40 lines long, so adding another provider is easy.</p>
+<h2>Desktop shell</h2>
+<p>There is also an app with a chat and an event log. In demo mode it works offline, and it can also connect to Ollama, or to Claude with a key. Builds for Windows, macOS and Linux are in the GitHub releases; the latest release, v0.8.2, came out on 24 July 2026.</p>
+<h2>Testing</h2>
+<p>All 167 tests run without a network connection, and the coverage threshold is 90%. CI runs the ruff linter and the mypy type checker. The glia-agents package, version 0.8.2, is on PyPI; the status is still alpha, and the license is MIT. The documentation is in Russian and English.</p>
+<p>Stack: Python, pytest, ruff, mypy, MCP, OpenTelemetry, Ollama.</p>
+
+    <h2>Slides</h2>
+
+    <div class="case-gallery">
+      <figure><img src="../assets/cases/glia/01.jpg" width="1600" height="1067" alt="glia, slide 1 of 5: Case cover" loading="lazy" data-lightbox /><figcaption>1 / 5. Case cover</figcaption></figure>
+      <figure><img src="../assets/cases/glia/02.jpg" width="1600" height="1067" alt="glia, slide 2 of 5: Why: the agent called the wrong tool, where do you look for the cause" loading="lazy" data-lightbox /><figcaption>2 / 5. Why: the agent called the wrong tool, where do you look for the cause</figcaption></figure>
+      <figure><img src="../assets/cases/glia/03.jpg" width="1600" height="1067" alt="glia, slide 3 of 5: Agent, tool and event log" loading="lazy" data-lightbox /><figcaption>3 / 5. Agent, tool and event log</figcaption></figure>
+      <figure><img src="../assets/cases/glia/04.jpg" width="1600" height="1067" alt="glia, slide 4 of 5: What plugs into the loop" loading="lazy" data-lightbox /><figcaption>4 / 5. What plugs into the loop</figcaption></figure>
+      <figure><img src="../assets/cases/glia/05.jpg" width="1600" height="1067" alt="glia, slide 5 of 5: Desktop shell and testing" loading="lazy" data-lightbox /><figcaption>5 / 5. Desktop shell and testing</figcaption></figure>
+    </div>
+
+    <h2>Code</h2>
+    <p class="case-links"><a href="https://github.com/DrobyshevDev/glia">GitHub</a><span class="sep">&middot;</span><a href="https://pypi.org/project/glia-agents/">PyPI</a><span class="sep">&middot;</span><a href="https://drobyshevdev.github.io/glia/">Documentation</a></p>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>&copy; 2026 Denis Drobyshev</span>
+    <span class="footer-links">
+      <a href="mailto:drobishev.denis@icloud.com">Email</a>
+      <a href="https://t.me/multiheadselfattention">Telegram</a>
+      <a href="https://github.com/DenisDrobyshev">GitHub</a>
+      <a href="https://career.habr.com/denisdrobyshev">Habr Career</a>
+      <a href="#top">Back to top</a>
+    </span>
+  </div>
+</footer>
+
+<script src="../assets/cases.js" defer></script>
+</body>
+</html>

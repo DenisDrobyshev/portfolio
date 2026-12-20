@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>glia: библиотека для LLM-агентов, в которой виден каждый шаг — Денис Дробышев</title>
+<meta name="description" content="glia записывает каждый вызов модели и инструмента у LLM-агента. Запуск можно сохранить и повторить без сети, а опасное действие поставить на подтверждение человеком." />
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/styles-mt.css" />
+</head>
+<body id="top">
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../ru.html">Денис Дробышев</a>
+    <nav class="site-nav" aria-label="Разделы">
+      <a class="active" aria-current="page" href="../ru.html#cases">Кейсы</a>
+      <a href="../ru.html#code">Код</a>
+      <a href="../publications-ru.html">Публикации</a>
+      <a href="../notes-ru.html">Заметки</a>
+      <a href="../photos-ru.html">Фото</a>
+      <a href="../resume.html">Резюме</a>
+      <a class="lang-switch" href="glia.html" hreflang="en" lang="en">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main class="site-main container">
+
+  <a class="back-link" href="../ru.html#cases">&larr; Все кейсы</a>
+
+  <div class="post-header">
+    <h1>glia: библиотека для LLM-агентов, в которой виден каждый шаг</h1>
+    <div class="post-meta">Открытый проект &middot; 4 мин</div>
+  </div>
+
+  <article class="post-content">
+    <p class="case-lead">glia это библиотека на Python для LLM-агентов, то есть программ, в которых языковая модель сама решает, какой инструмент вызвать: например, поиск по базе или удаление записи. Каждый такой вызов glia записывает как событие. Поэтому видно, почему агент сделал именно этот шаг, а весь запуск можно сохранить и потом повторить без сети.</p>
+
+    <div class="case-stats">
+      <div class="case-stat"><b>0</b><span>обязательных зависимостей у ядра: команда pip install glia-agents больше ничего не ставит</span></div>
+      <div class="case-stat"><b>167</b><span>тестов, и все идут без сети и без ключей к моделям</span></div>
+      <div class="case-stat"><b>9</b><span>примеров из репозитория запускаются без ключа и без интернета</span></div>
+    </div>
+
+<h2>Задача</h2>
+<p>Агент вызвал не тот инструмент, и нужно понять почему. Обычно фреймворк прячет цикл агента внутри: видно итоговый ответ, но не видно, какой инструмент модель выбрала, с какими аргументами и что получила обратно.</p>
+<p>Вторая трудность: живую модель не повторить. Ответ меняется от запуска к запуску, а тест против настоящего API идёт медленно и стоит денег. Поэтому ошибку агента трудно воспроизвести и ещё труднее закрепить тестом.</p>
+<h2>Как устроено</h2>
+<p>В glia цикл агента лежит в одном файле, и его можно прочитать целиком. Каждое действие цикла порождает событие: запрос к модели, вызов инструмента, его результат, изменение состояния. События видно в <code>agent.run_events()</code> и в журнале десктоп-оболочки.</p>
+<p>Инструмент в glia это обычная функция Python с декоратором <code>@tool</code>. Описание инструмента для модели библиотека собирает из аннотаций типов, поэтому схему не нужно писать руками. Если модель просит несколько инструментов сразу, они выполняются параллельно.</p>
+<p>Опасное действие можно поставить на подтверждение человеком. В примере 07 из репозитория модель просит сразу поиск и удаление всех данных. Поиск проходит, удаление останавливает правило <code>approval=deny("delete_all")</code>, и агент отвечает, что данные не тронул. Модель в этом примере скриптовая, а не живая, поэтому пример работает без сети и каждый раз даёт один и тот же результат.</p>
+<p>Запуск агента сохраняется в файл JSON. Его можно загрузить и продолжить с того же места. Ответы модели тоже можно записать и потом воспроизвести: тогда тест повторяет настоящий разговор с моделью, но идёт без сети и бесплатно.</p>
+<p>Ещё в библиотеке есть стриминг ответа, структурированный ответ в виде dataclass или модели Pydantic, сабагенты (любой агент можно отдать другому агенту как инструмент), сжатие длинного контекста, проверки текста на входе и выходе (guardrails), инструменты по протоколу MCP и экспорт событий в OpenTelemetry.</p>
+<h2>Модели</h2>
+<p>glia работает с Claude, с моделями OpenAI и с локальными моделями через Ollama, например Qwen и DeepSeek. Для тестов есть офлайн-провайдер EchoLLM, которому ответы задают заранее. Интерфейс модели занимает около 40 строк, поэтому подключить другого провайдера несложно.</p>
+<h2>Десктоп-оболочка</h2>
+<p>Отдельно есть приложение с чатом и журналом событий. В демо-режиме оно работает офлайн, а ещё подключается к Ollama или к Claude по ключу. Сборки под Windows, macOS и Linux лежат в релизах на GitHub, последний релиз v0.8.2 вышел 24 июля 2026 года.</p>
+<h2>Проверка</h2>
+<p>167 тестов идут без сети, порог покрытия кода 90%. В CI работают линтер ruff и проверка типов mypy. Пакет glia-agents версии 0.8.2 лежит на PyPI, статус пока альфа, лицензия MIT. Документация есть на русском и английском.</p>
+<p>Стек: Python, pytest, ruff, mypy, MCP, OpenTelemetry, Ollama.</p>
+
+    <h2>Слайды</h2>
+
+    <div class="case-gallery">
+      <figure><img src="../assets/cases/glia/01.jpg" width="1600" height="1067" alt="glia, слайд 1 из 5: Обложка кейса" loading="lazy" data-lightbox /><figcaption>1 / 5. Обложка кейса</figcaption></figure>
+      <figure><img src="../assets/cases/glia/02.jpg" width="1600" height="1067" alt="glia, слайд 2 из 5: Зачем: агент вызвал не тот инструмент, где искать причину" loading="lazy" data-lightbox /><figcaption>2 / 5. Зачем: агент вызвал не тот инструмент, где искать причину</figcaption></figure>
+      <figure><img src="../assets/cases/glia/03.jpg" width="1600" height="1067" alt="glia, слайд 3 из 5: Агент, инструмент и журнал событий" loading="lazy" data-lightbox /><figcaption>3 / 5. Агент, инструмент и журнал событий</figcaption></figure>
+      <figure><img src="../assets/cases/glia/04.jpg" width="1600" height="1067" alt="glia, слайд 4 из 5: Что подключается к циклу" loading="lazy" data-lightbox /><figcaption>4 / 5. Что подключается к циклу</figcaption></figure>
+      <figure><img src="../assets/cases/glia/05.jpg" width="1600" height="1067" alt="glia, слайд 5 из 5: Десктоп-оболочка и проверка" loading="lazy" data-lightbox /><figcaption>5 / 5. Десктоп-оболочка и проверка</figcaption></figure>
+    </div>
+
+    <h2>Код</h2>
+    <p class="case-links"><a href="https://github.com/DrobyshevDev/glia">GitHub</a><span class="sep">&middot;</span><a href="https://pypi.org/project/glia-agents/">PyPI</a><span class="sep">&middot;</span><a href="https://drobyshevdev.github.io/glia/">Документация</a></p>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>&copy; 2026 Денис Дробышев</span>
+    <span class="footer-links">
+      <a href="mailto:drobishev.denis@icloud.com">Почта</a>
+      <a href="https://t.me/multiheadselfattention">Telegram</a>
+      <a href="https://github.com/DenisDrobyshev">GitHub</a>
+      <a href="https://career.habr.com/denisdrobyshev">Хабр Карьера</a>
+      <a href="#top">Наверх</a>
+    </span>
+  </div>
+</footer>
+
+<script src="../assets/cases.js" defer></script>
+</body>
+</html>
