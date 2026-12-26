@@ -58,9 +58,20 @@ def clean(raw: str) -> str:
     return html.unescape(re.sub(r"\s+", " ", text)).strip()
 
 
+def join_lines(lines: list[str]) -> list[str]:
+    """Text pasted from a PDF keeps its line breaks: glue such lines back into one paragraph."""
+    cut = sum(not re.search(r"[.!?:;\u2026]['\"\u00bb\u201d)\]]*$", line) for line in lines[:-1])
+    if len(lines) < 4 or cut * 2 < len(lines):
+        return lines
+    text = lines[0]
+    for line in lines[1:]:
+        text += line if text.endswith("-") else " " + line
+    return [text]
+
+
 def paragraphs(raw: str) -> list[str]:
     parts = re.split(r"</p\s*>|<br\s*/?>", raw or "", flags=re.I)
-    return [text for text in (clean(part) for part in parts) if text]
+    return join_lines([text for text in (clean(part) for part in parts) if text])
 
 
 def get(url: str) -> dict:
@@ -124,7 +135,7 @@ def fetch() -> list[dict]:
             "type": (rtype.get("subtype") or rtype.get("type") or "").strip().lower(),
             "doi": hit.get("doi", ""),
             "abstract": paragraphs(meta.get("description", "")),
-            "keywords": [k.strip() for k in meta.get("keywords", []) if k.strip()][:MAX_TAGS],
+            "keywords": [k.strip(" ,;") for k in meta.get("keywords", []) if k.strip(" ,;")][:MAX_TAGS],
             "url": (hit.get("links") or {}).get("self_html")
                    or f"https://zenodo.org/records/{record_id}",
             "pdf": f"https://zenodo.org/records/{record_id}/files/"

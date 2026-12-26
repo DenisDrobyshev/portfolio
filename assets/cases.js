@@ -3,7 +3,7 @@
   if (!imgs.length) return;
   var ru = document.documentElement.lang === 'ru';
   var box = document.createElement('div');
-  box.className = 'lightbox';
+  box.className = 'lightbox lightbox-slides';
   box.innerHTML =
     '<button class="lightbox-close" aria-label="' + (ru ? 'Закрыть' : 'Close') + '">&times;</button>' +
     '<button class="lightbox-nav lightbox-prev" aria-label="' + (ru ? 'Назад' : 'Previous') + '">&lsaquo;</button>' +
@@ -17,6 +17,7 @@
     big.src = imgs[cur].src;
     big.alt = imgs[cur].alt;
     box.classList.add('active');
+    box.scrollLeft = 0;
   }
   function hide() { box.classList.remove('active'); }
   imgs.forEach(function (im, i) { im.addEventListener('click', function () { show(i); }); });
